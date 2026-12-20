@@ -3571,6 +3571,276 @@ body.pg2-on .header-hidden{background:linear-gradient(180deg,rgba(10,14,26,.94),
 .frg-forge.open .cf-front{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.09),inset 0 -14px 22px rgba(0,0,0,.45),inset 0 12px 14px -8px rgba(255,190,100,.38)}
 
     </style>
+<style id="mobile-revision">
+:root {
+    --mobile-panel: #141833;
+    --mobile-border: #8ea5ff35;
+    --mobile-text: #f1f2ff;
+    --mobile-muted: #aeb6d9;
+}
+html, body { overflow-x: clip; }
+.header { border-radius: 0 0 22px 0 !important; }
+.content { width: 100%; max-width: 680px; padding: 22px 14px calc(106px + env(safe-area-inset-bottom, 0px)); }
+#casesTab > .section-title, #freeTab > .section-title {
+    display: block;
+    padding: 0;
+    margin: 0 0 12px;
+    border: 0;
+    background: none;
+}
+#casesTab > .section-title::before, #freeTab > .section-title::before { display: none; }
+#casesTab h1, #freeTab h1 { color: var(--mobile-text); font-size: 25px; line-height: 1.14; }
+#freeTab .section-title p { color: var(--mobile-muted); margin-top: 6px; font-size: 13px; }
+.mobile-theme-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    background: #141833;
+    border: 1px solid var(--mobile-border);
+    border-radius: 16px;
+    padding: 5px;
+    margin: 0 0 14px;
+}
+.mobile-theme-tabs button {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 45px;
+    padding: 4px;
+    border-radius: 11px;
+    transition: background-color .18s, color .18s;
+}
+.mobile-theme-tabs button svg { width: 25px; height: 25px; }
+.mobile-theme-tabs button.on {
+    color: #9bedff;
+    background: #00d4ff22;
+    box-shadow: inset 0 0 0 1px #00d4ff75;
+}
+.mobile-theme-tabs button:active { background: #ffffff18; color: white; }
+.mobile-home-feature { display: grid; gap: 8px; margin-bottom: 20px; }
+.mobile-home-feature .lp-banner { margin: 0; border-radius: 17px; }
+#promoBigBtn {
+    appearance: none;
+    width: 100%;
+    min-height: 58px;
+    padding: 8px 10px !important;
+    margin: 0;
+    text-align: left;
+    border: 1px solid #ffcf4a54 !important;
+    border-radius: 15px !important;
+    background: linear-gradient(110deg, #30253b, #1a1b37 70%) !important;
+    box-shadow: none !important;
+}
+#promoBigBtn::before, #promoBigBtn::after { content: none; }
+#promoBigBtn:hover { transform: none; }
+#promoBigBtn:active { transform: scale(.985); background: #302343 !important; }
+#promoBigBtn .promo-big-content { gap: 10px; }
+#promoBigBtn .promo-big-icon {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    animation: none;
+    box-shadow: none !important;
+}
+#promoBigBtn .promo-big-icon svg { width: 23px; height: 23px; }
+#promoBigBtn .promo-big-text { flex: 1 1 auto; min-width: 0; }
+#promoBigBtn .promo-big-title { font-size: 14px; letter-spacing: 0; color: #ffe694; }
+#promoBigBtn .promo-big-sub { display: block; margin-top: 2px; color: var(--mobile-muted); font-size: 11px; }
+#promoBigBtn .promo-big-arrow { flex: none; color: #ffe694; font-size: 24px; line-height: 1; padding-inline: 6px; }
+
+#casesTab .category-section { margin-bottom: 18px; }
+#casesTab .category-title {
+    margin: 0 0 9px;
+    padding: 0 0 0 9px;
+    border: 0;
+    border-left: 3px solid #00d4ff;
+    color: var(--mobile-text);
+    background: none;
+    font-size: 16px;
+    line-height: 1.3;
+}
+:is(#casesTab, #freeTab) .cases-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+:is(#casesTab, #freeTab) .case-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 8px 6px 9px;
+    border: 1px solid var(--mobile-border);
+    border-radius: 15px;
+    background: linear-gradient(150deg, #1d2447, #12162e);
+    box-shadow: 0 6px 14px #06081445;
+}
+:is(#casesTab, #freeTab) .case-item:active { transform: scale(.97); border-color: #00d4ff; }
+:is(#casesTab, #freeTab) .case-image {
+    width: 100%;
+    aspect-ratio: 1.5;
+    margin: 0 0 5px;
+    border-radius: 10px;
+    background: radial-gradient(ellipse at 50% 65%, #00d4ff16, transparent 70%);
+}
+:is(#casesTab, #freeTab, .upg-case-art) .cimg img { object-fit: contain; }
+:is(#casesTab, #freeTab, .upg-case-art) .cimg-ph svg {
+    width: 90%;
+    height: 94%;
+    filter: none;
+    animation: none;
+}
+:is(#casesTab, #freeTab) .case-name { color: var(--mobile-text); font-size: 14px; line-height: 1.2; margin: 0 0 6px; }
+:is(#casesTab, #freeTab) .case-price {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 29px;
+    margin-top: auto;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: #00d4ff17;
+    color: #a4f3ff;
+    font-size: 12px;
+    white-space: nowrap;
+}
+:is(#casesTab, #freeTab) .case-price span { font-size: inherit !important; margin: 0 !important; }
+#freeTab .case-price { letter-spacing: 0; }
+:is(#casesTab, #freeTab) .discount-badge { animation: none !important; }
+
+.mobile-loading[hidden], #lpgContent[hidden] { display: none !important; }
+.mobile-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    color: #e0e0ff;
+    font-weight: 750;
+    font-size: 13px;
+}
+.mobile-picker-title { font-size: 16px; margin: 0 0 14px; }
+.mobile-picker-stage { display: grid; }
+.mobile-picker-stage > * { grid-area: 1 / 1; }
+.mobile-picker-stage.loading .games-grid-modern { visibility: hidden; pointer-events: none; }
+.games-sheet {
+    padding: 14px 12px;
+    width: min(400px, calc(100% - 20px));
+    max-height: calc(100dvh - var(--nav-h, 62px) - 34px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.games-sheet::after { display: none; }
+.games-sheet .games-grid-modern { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.games-sheet .game-app-card {
+    min-width: 0;
+    padding: 8px 3px;
+    border: 1px solid var(--mobile-border);
+    border-radius: 12px;
+    background: var(--mobile-panel);
+}
+.games-sheet .game-app-card:hover { background: #1c2347; }
+.games-sheet .game-icon { width: 52px; height: 52px; border-radius: 14px; }
+.games-sheet .game-name { line-height: 1.2; font-size: 11px; white-space: normal; overflow-wrap: anywhere; }
+.mobile-pass-loading { min-height: min(260px, 48vh); }
+.lpg-head, .lpg-row { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 8px; }
+.lpg-cell {
+    width: 100%;
+    min-width: 0;
+    height: 150px;
+    min-height: 150px;
+    aspect-ratio: auto;
+    padding: 9px 5px;
+    gap: 4px;
+}
+.lpg-cell .lp-ic { flex-shrink: 0; }
+.lpg-cell .lp-txt { min-height: 41px; justify-content: center; }
+.lpg-cell .lp-amt { line-height: 1.25; overflow-wrap: anywhere; word-break: normal; }
+.lpg-cell .lp-claim { min-height: 33px; padding: 5px 8px; max-width: 100%; }
+.lpg-cell :is(.lp-claim,.lp-got,.lp-lk,.lp-spin) { flex-shrink: 0; }
+.lpg-cell.done { opacity: .86; }
+.lpg-mid .node { width: 28px; height: 28px; }
+
+.upg-empty-with-cases { padding: 12px 3px 5px; }
+.upg-empty-with-cases p { margin-inline: auto; max-width: 250px; }
+.upg-empty-with-cases .upg-tocases { min-height: 38px; }
+.upg-case-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 10px;
+}
+.upg-case-link {
+    min-width: 0;
+    min-height: 67px;
+    padding: 3px 2px 5px;
+    border: 1px solid var(--mobile-border);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #242b50, #151a37);
+    color: #edf0ff;
+    cursor: pointer;
+    font-size: clamp(9px, 2.8vw, 12px);
+    line-height: 1.2;
+}
+.upg-case-link:active { background: #293665; border-color: #00d4ff; }
+.upg-case-art { display: block; height: 38px; }
+.upg-case-name { display: block; overflow-wrap: anywhere; }
+
+.rb-cols, .rb-row { grid-template-columns: 26px minmax(0, 1fr) minmax(51px, .56fr) minmax(55px, .65fr); gap: 5px; }
+.tw-log :is(.tw-cols,.rb-row.tw-row) {
+    grid-template-columns: 25px minmax(0, 1fr) minmax(30px, .37fr) minmax(43px, .56fr) minmax(55px, .65fr);
+    gap: 4px;
+}
+.rb-row {
+    flex: none;
+    min-height: 43px;
+    height: auto;
+    padding: 5px 6px;
+}
+.rb-cols, .tw-cols { padding-inline: 7px; }
+.rb-av { width: 25px; height: 25px; font-size: 11px; line-height: 1.25; }
+.rb-who b {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    line-height: 1.35;
+    padding-block: 2px;
+    font-size: 12px;
+}
+.rb-who .bdg { font-size: 8px; max-width: 100%; margin-left: 3px; padding-inline: 3px; }
+.rb-bet, .rb-pay, .tw-st { font-size: 11px; line-height: 1.3; }
+.rb-bet, .rb-pay { white-space: normal; overflow-wrap: anywhere; }
+.rb-row.new { animation: mobileRowIn .28s ease both; }
+@keyframes mobileRowIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 359px) {
+    .content { padding-inline: 10px; }
+    .lpg-body { padding-inline: 10px; }
+    .lpg-row, .lpg-head { gap: 6px; }
+    .tw-log, .rkt-bots { padding-inline: 7px; }
+    .tw-cols, .rb-cols { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mobile-loading .lp-spin, .rb-row.new { animation: none; }
+}
+:where(.mobile-theme-tabs button,#promoBigBtn,#lpBanner,.upg-case-link,#casesTab .case-item,#freeTab .case-item):focus-visible {
+    outline: 2px solid #7fe8ff;
+    outline-offset: 2px;
+}
+
+
+#casesTab .category-title { -webkit-text-fill-color: currentColor; }
+#casesTab .case-price span:last-child { -webkit-text-fill-color: #a4f3ff; color: #a4f3ff !important; }
+.lp-ic .cimg { position: absolute; inset: 0; }
+.lp-ic .cimg-ph svg { width: 88%; height: 88%; filter: none; animation: none; }
+.lp-ic > img + .lp-icon-mark { display: none; }
+.lp-icon-mark { font-size: 17px; font-weight: 800; }
+.lpg-top, #lpgContent { width: 100%; max-width: 660px; margin-inline: auto; }
+@media (orientation: landscape) and (max-height: 600px) {
+    :is(#casesTab, #freeTab) .cases-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+</style>
 </head>
 <body>
    
@@ -3679,52 +3949,46 @@ body.pg2-on .header-hidden{background:linear-gradient(180deg,rgba(10,14,26,.94),
     <!-- ========== ОСНОВНОЙ КОНТЕНТ ========== -->
     <div class="content">
     <!-- ========== БОЛЬШАЯ КНОПКА ПРОМОКОДА ========== -->
-<div class="promo-big-btn" id="promoBigBtn">
-    <div class="promo-big-content">
-        <div class="promo-big-icon">
-            <i class="fas fa-ticket-alt"></i>
-        </div>
-        <div class="promo-big-text">
-            <span class="promo-big-title">ЕСТЬ ПРОМОКОД?</span>
-            <span class="promo-big-sub">Введи и получи бонус!</span>
-        </div>
-        <div class="promo-big-arrow">
-            <i class="fas fa-chevron-right"></i>
-        </div>
-    </div>
-    
-</div>
 
-
-     
+<button class="promo-big-btn" id="promoBigBtn" type="button">
+    <span class="promo-big-content">
+        <span class="promo-big-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Z"/><path d="M13 8.5v1m0 2v1m0 2v1"/>
+            </svg>
+        </span>
+        <span class="promo-big-text"><span class="promo-big-title">Промокод</span><span class="promo-big-sub">Ввести код для бонуса</span></span>
+        <span class="promo-big-arrow" aria-hidden="true">›</span>
+    </span>
+</button>
 
         <div class="tab-content active" id="casesTab">
             <div class="section-title">
-                <h2>🔥 Кейсы Standoff 2</h2>
+                <h1>Кейсы</h1>
             </div>
             
             <!-- Базовые кейсы -->
             <div class="category-section">
-                <div class="category-title">⭐ Базовые</div>
+                <div class="category-title">Базовые</div>
                 <div class="cases-grid" id="basicCasesGrid"></div>
             </div>
             
             <!-- Стихии -->
             <div class="category-section">
-                <div class="category-title">🌍 Стихии</div>
+                <div class="category-title">Стихии</div>
                 <div class="cases-grid" id="elementsCasesGrid"></div>
             </div>
             
             <!-- Явления -->
             <div class="category-section">
-                <div class="category-title">✨ Явления</div>
+                <div class="category-title">Явления</div>
                 <div class="cases-grid" id="phenomenaCasesGrid"></div>
             </div>
         </div>
 
         <div class="tab-content" id="freeTab">
             <div class="section-title">
-                <h2>🎁 Бесплатные бонусы</h2>
+                <h1>Бесплатные кейсы</h1><p>Открывай кейсы без расхода баланса.</p>
             </div>
         </div>
 
@@ -4816,6 +5080,7 @@ items: rainbowItems
         }
 
         function switchTab(tabId) {
+            if (lastActiveTab !== tabId) window.scrollTo(0, 0);
             localStorage.setItem('lastActiveTab', tabId);
             lastActiveTab = tabId;
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -6587,13 +6852,25 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
         </div>`;
     }
 
+    const CASE_COLORS = {
+        beginner: ['#76e6ff', '#315288'], cheap: ['#7bdad1', '#24645b'],
+        fire: ['#ff965e', '#8b3425'], land: ['#dcc28c', '#7e6344'],
+        water: ['#6dc9ff', '#28518a'], air: ['#c4ccff', '#606ea6'],
+        lightning: ['#d0a1ff', '#663aa0'], rainbow: ['#ff9dcc', '#91567e'],
+        free_telegram: ['#7fe8ff', '#28518a'], free_vk: ['#91a5ff', '#383f81']
+    };
     function caseImgHTML(c, size) {
+        const colors = CASE_COLORS[c.id] || CASE_COLORS.beginner;
+        const art = `<svg viewBox="0 0 280 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="140" cy="182" rx="87" ry="10" fill="#000" opacity=".18"/><circle cx="140" cy="95" r="76" fill="${colors[0]}" opacity=".05"/><path d="m53 107 81-32 94 35-86 37Z" fill="${colors[0]}"/><path d="m53 107 89 40v46l-89-40Z" fill="${colors[1]}"/><path d="m142 147 86-37v46l-86 37Z" fill="${colors[0]}" opacity=".7"/><path d="m57 97-8-55 81-29 9 53Z" fill="${colors[1]}" stroke="${colors[0]}" stroke-width="2"/><path d="m68 80-4-28 58-21 4 29Z" fill="#131c26"/><path d="m109 103 23-36 10 23 26-5-27 37-11-25Z" fill="${colors[0]}"/><path d="m122 138 20 9 20-9v16l-20 9-20-9Z" fill="#101923"/><path d="m70 132 22 10v12l-22-10Z" fill="#101923" opacity=".6"/><path d="m192 139 22-9v13l-22 10Z" fill="#101923" opacity=".6"/><path d="m226 61 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="${colors[0]}"/></svg>`;
+
         const isImg = c.icon && /\.(png|jpe?g)$/i.test(c.icon);
         const st = size ? `width:${size}px;height:${size}px;margin:0 auto 15px` : '';
-        return `<div class="cimg${size ? ' big' : ''}" style="${st}"><span class="cimg-ph">${CASE_SVG}</span>${
+        return `<div class="cimg${size ? ' big' : ''}" style="${st}"><span class="cimg-ph">${size ? CASE_SVG : art}</span>${
             isImg ? `<img src="${c.icon}" alt="${c.name}" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''
         }</div>`;
     }
+
+    window.caseThumbnail = c => caseImgHTML(c);
 
     function showCaseIdle() {
         if (!caseAnimationArea || !currentCase) return;
@@ -6679,7 +6956,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
             ? `<span style="text-decoration:line-through;color:#888;font-size:13px;font-weight:500">${orig} ${GL}</span><span style="color:#ff3300;margin-left:5px;font-weight:700;font-size:16px">${price} ${GL}</span>`
             : `<span style="font-weight:700">${c.price} ${GL}</span>`;
 
-        return `<div class="case-item" data-case-id="${c.id}">${badge}<div class="case-image" style="position:relative">${caseImgHTML(c)}</div><div class="case-name">${c.name}</div><div class="case-price">${priceHTML}</div></div>`;
+        return `<div class="case-item" role="button" tabindex="0" aria-label="Кейс ${c.name}" data-case-id="${c.id}">${badge}<div class="case-image" style="position:relative">${caseImgHTML(c)}</div><div class="case-name">${c.name}</div><div class="case-price">${priceHTML}</div></div>`;
     };
 
     // ---------- страница кейса ----------
@@ -6991,22 +7268,33 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 
 
 (function () {
-    // закруглённая шкала игр: SO2 (Standoff 2), CS, RB, PUBG; остальные пока в разработке
-    const h = document.querySelector('#casesTab .section-title h2');
-    if (!h) return;
+    const title = document.querySelector('#casesTab .section-title');
+    const themes = [
+        { id: 'so2', name: 'Standoff 2', art: '<circle cx="16" cy="16" r="9"/><path d="M16 3v8m0 10v8M3 16h8m10 0h8"/>' },
+        { id: 'cs', name: 'Counter-Strike 2', art: '<path d="M5 21 18 8l5 2 4 4-12 12H6z"/><path d="m10 20 9-9m-4 12 6-6"/>' },
+        { id: 'rb', name: 'Roblox', art: '<path d="m9 4 19 5-5 19-19-5z"/><path d="m14 12 6 2-2 6-6-2z"/>' },
+        { id: 'tg', name: 'Telegram', art: '<path d="m4 15 24-10-5 23-8-7-4 4v-8l-7-2Z"/><path d="m11 17 12-8-8 12"/>' }
+    ];
     const tabs = document.createElement('div');
-    tabs.className = 'game-tabs';
-    tabs.innerHTML = '<div class="gt-pill"></div><button class="on" data-g="so2">SO2</button><button data-g="cs">CS</button><button data-g="rb">RB</button><button data-g="pubg">PUBG</button>';
-    h.replaceWith(tabs);
-    const btns = [...tabs.querySelectorAll('button')];
-    tabs.addEventListener('click', e => {
-        const b = e.target.closest('button');
-        if (!b || b.dataset.g === 'so2') return;
-        tabs.style.setProperty('--i', btns.indexOf(b));             // шкала на миг переезжает на нажатый пункт и возвращается
-        btns.forEach(x => x.classList.toggle('on', x === b));
-        showNotification('Этот раздел в разработке', 'bad');
-        setTimeout(() => { tabs.style.setProperty('--i', 0); btns.forEach(x => x.classList.toggle('on', x.dataset.g === 'so2')); }, 900);
+    tabs.className = 'game-tabs mobile-theme-tabs';
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', 'Тематика кейсов');
+
+    themes.forEach(({ id, name, art }) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.g = id;
+        button.setAttribute('aria-label', name);
+        button.setAttribute('aria-pressed', String(id === 'so2'));
+        button.title = name;
+        button.classList.toggle('on', id === 'so2');
+        button.innerHTML = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art}</svg>`;
+        button.addEventListener('click', () => {
+            if (id !== 'so2') showNotification(name + ' · раздел в разработке', 'bad');
+        });
+        tabs.appendChild(button);
     });
+    title.after(tabs);
 })();
 
 
@@ -7074,21 +7362,13 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     // ====== карточки во вкладке «Бесплатно» ======
     const tab = document.getElementById('freeTab');
 
-    const PH = (document.querySelector('.cimg-ph') || {}).innerHTML || '📦';
-    function caseImg(c) {
-        const isImg = c.icon && /\.(png|jpe?g)$/i.test(c.icon);
-        return `<div class="cimg"><span class="cimg-ph">${PH}</span>${
-            isImg ? `<img src="${c.icon}" alt="${c.name}" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''
-        }</div>`;
-    }
-
     const grid = document.createElement('div');
     grid.className = 'cases-grid';
     grid.innerHTML = FREE_CASES.map(c => `
-        <div class="case-item" data-free-id="${c.id}">
-            <div class="case-image" style="position:relative">${caseImg(c)}</div>
+        <div class="case-item" role="button" tabindex="0" aria-label="Кейс ${c.name}" data-free-id="${c.id}">
+            <div class="case-image" style="position:relative">${caseThumbnail(c)}</div>
             <div class="case-name">${c.name}</div>
-            <div class="case-price fc-price" data-fc="${c.id}">БЕСПЛАТНО</div>
+            <div class="case-price fc-price" data-fc="${c.id}">Бесплатно</div>
         </div>`).join('');
     tab.appendChild(grid);
 
@@ -7301,7 +7581,23 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     const gGrid = document.querySelector('#gamesTab .games-grid-modern');   // переносим сетку игр вместе с обработчиками
     const sheet = document.createElement('div');
     sheet.className = 'games-sheet';
-    sheet.appendChild(gGrid);
+    sheet.id = 'mobileGames';
+    gItem.setAttribute('aria-controls', sheet.id);
+    gItem.setAttribute('aria-expanded', 'false');
+    const pickerTitle = document.createElement('h2');
+    pickerTitle.className = 'mobile-picker-title';
+    pickerTitle.textContent = 'Мини-игры';
+    const stage = document.createElement('div');
+    stage.className = 'mobile-picker-stage';
+    const loading = document.createElement('div');
+    loading.className = 'mobile-loading mobile-picker-loading';
+    loading.setAttribute('role', 'status');
+    loading.innerHTML = '<span class="lp-spin big" aria-hidden="true"></span><span>Загружаем мини-игры</span>';
+    loading.hidden = true;
+    stage.append(gGrid, loading);
+    sheet.append(pickerTitle, stage);
+    let pickerReady = false;
+    let pickerTimer = 0;
     const ov = document.createElement('div');
     ov.className = 'gs-overlay';
     document.body.append(ov, sheet);
@@ -7310,6 +7606,21 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
         sheet.classList.toggle('open', open);
         ov.classList.toggle('open', open);
         gItem.classList.toggle('sheet-on', open);
+        gItem.setAttribute('aria-expanded', String(open));
+        clearTimeout(pickerTimer);
+        if (open && !pickerReady) {
+            loading.hidden = false;
+            stage.classList.add('loading');
+            pickerTimer = setTimeout(() => {
+                if (!sheet.classList.contains('open')) return;
+                stage.classList.remove('loading');
+                loading.hidden = true;
+                pickerReady = true;
+            }, 300);
+        } else {
+            loading.hidden = true;
+            stage.classList.remove('loading');
+        }
     }
     nav.addEventListener('click', e => {
         const it = e.target.closest('.nav-item');
@@ -7656,12 +7967,34 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
         sortBtn.classList.toggle('desc', sortDesc);
         sortBtn.classList.toggle('on', sortDesc);
     }
+    let suggestedCases = [];
+    function selectSuggestedCases() {
+        const pool = [...cases];
+        const selection = [];
+        while (selection.length < 4 && pool.length) {
+            const index = Math.floor(Math.random() * pool.length);
+            selection.push(pool.splice(index, 1)[0]);
+        }
+        return selection;
+    }
+    function emptyUpgradeHTML() {
+        const cards = suggestedCases.map(item => `
+            <button class="upg-case-link" type="button" data-case-preview="${item.id}" aria-label="Кейс ${item.name}">
+                <span class="upg-case-art">${caseThumbnail(item)}</span>
+                <span class="upg-case-name">${item.name}</span>
+            </button>`).join('');
+        return `<div class="upg-empty upg-empty-with-cases">
+            <p>Инвентарь пуст. Открой кейс, чтобы получить предметы.</p>
+            <button class="upg-tocases" type="button">К кейсам</button>
+            <div class="upg-case-links">${cards}</div>
+        </div>`;
+    }
     function renderList() {
         if (tab === 'mine') {
             const inv = [...inventory].sort((a, b) => a.price - b.price);
             list.innerHTML = inv.length
                 ? inv.map(it => tile(it, sel.some(s => s.invId === it.invId) ? 'on' : '', `data-inv="${it.invId}"`)).join('')
-                : EMPTY_INV;
+                : emptyUpgradeHTML();
         } else if (!sel.length && extra <= 0) {
             list.innerHTML = '<div class="upg-empty">Сначала выбери свои предметы или добавь баланс</div>';
         } else {
@@ -7681,6 +8014,15 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     // ===== выбор предметов и цели =====
     list.onclick = e => {
         if (busy) return;
+        const suggestion = e.target.closest('[data-case-preview]');
+        if (suggestion) {
+            const selected = cases.find(item => item.id === suggestion.dataset.casePreview);
+            if (!selected || !checkAuth()) return;
+            closeOverlays();
+            switchTab('cases');
+            openCasePage(selected);
+            return;
+        }
         const el = e.target.closest('.upg-tile');
         if (!el) return;
         if (el.dataset.inv) {
@@ -7821,6 +8163,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 
     function openUpgrade() {
         if (!checkAuth()) return;
+        suggestedCases = selectSuggestedCases();
         craftPageEl.classList.remove('active');
         sel = []; target = null; tab = 'mine'; busy = false; extra = 0;
         band = null; minV = ''; maxV = ''; shown = 0; lastTid = null;
@@ -10212,13 +10555,14 @@ loadAllData = function() {
         if (r.t === 'badge') return r.id === 'crownP' ? 'Золотая корона' : 'Серая корона';
         return wName(r.id);
     }
-    const ICON = { cur: 'fa-coins', case: 'fa-box-open', disc: 'fa-percent', weapon: 'fa-crosshairs', color: 'fa-palette', badge: 'fa-crown' };
     const iconHTML = r => {
         if (r.t === 'badge') return `<span class="lp-ic t-badge">${badgeHTML(r.id)}</span>`;
         if (r.t === 'color') { const c = colOf(r.id) || {}; return `<span class="lp-ic t-color">${c.grad ? `<b class="nk-g" style="--g:${c.grad}">Aa</b>` : `<b style="color:${c.css}">Aa</b>`}</span>`; }                                           // у кейсов и скидок на кейс показываем картинку самого кейса
         const w = r.t === 'weapon' ? WP.find(x => x.id === r.id) : null;
         const c = (r.t === 'case' || r.t === 'disc') ? cases.find(x => x.id === r.id) : null;
-        const img = w && w.icon ? `<img src="${w.icon}" alt="">` : c && c.icon ? `<img src="${c.icon}" alt="">` : `<i class="fas ${ICON[r.t]}"></i>`;
+        const mark = r.t === 'cur' ? 'Ł' : r.t === 'weapon' ? '◇' : '%';
+        const fallback = `<span class="lp-icon-mark" aria-hidden="true">${mark}</span>`;
+        const img = c ? caseThumbnail(c) : w?.icon ? `<img src="${w.icon}" alt="" onerror="this.remove()">${fallback}` : fallback;
         return `<span class="lp-ic t-${r.t}">${img}${r.t === 'disc' ? `<b class="lp-pct">−${r.pct}%</b>` : ''}</span>`;
     };
     function rewardHTML(r) {
@@ -10304,8 +10648,22 @@ loadAllData = function() {
         <span class="lpb-lv"><b class="lv-n">1</b></span></div>
         <div class="lp-bar"><i style="width:0%"></i></div>
         <div class="lpb-x"><span class="lpb-cd"></span><span class="lpb-xp"></span></div>`;
-    if (promoBtn && promoBtn.parentNode) promoBtn.parentNode.insertBefore(banner, promoBtn.nextSibling);
+    const home = document.getElementById('casesTab');
+    const feature = document.createElement('div');
+    feature.className = 'mobile-home-feature';
+    feature.append(banner);
+    if (promoBtn) feature.append(promoBtn);
+    home.querySelector('.mobile-theme-tabs').after(feature);
     banner.addEventListener('click', () => openPage());
+    banner.tabIndex = 0;
+    banner.setAttribute('role', 'button');
+    banner.setAttribute('aria-label', 'Открыть Lucky Pass');
+    document.addEventListener('keydown', event => {
+        const control = event.target.closest('#lpBanner,#casesTab [data-case-id],#freeTab [data-free-id]');
+        if (!control || (event.key !== ' ' && event.key !== 'Enter')) return;
+        event.preventDefault();
+        control.click();
+    });
 
     function renderBtns() {
         const { d, L, b, pct } = progress();
@@ -10336,6 +10694,12 @@ loadAllData = function() {
     page.insertAdjacentHTML('afterbegin', '<div class="lpg-snowfield">' + Array.from({ length: 34 }, (_, i) => `<i class="snow sf" style="left:${(i * 29 + 3) % 100}%;--s:${2 + (i * 7) % 4}px;--d:${9 + (i * 3) % 8}s;--w:${-((i * 2.3) % 12).toFixed(1)}s;--x:${((i % 7) - 3) * 12}px"></i>`).join('') + '</div>');
     const body = page.querySelector('#lpgBody');
     const content = page.querySelector('#lpgContent');
+    const passLoading = document.createElement('div');
+    passLoading.className = 'mobile-loading mobile-pass-loading';
+    passLoading.setAttribute('role', 'status');
+    passLoading.innerHTML = '<span class="lp-spin big" aria-hidden="true"></span><span>Загружаем награды</span>';
+    passLoading.hidden = true;
+    content.before(passLoading);
 
 
     // ячейка награды: содержимое зависит от состояния (можно забрать / получено / закрыто), кнопка всегда прижата к низу
@@ -10345,6 +10709,7 @@ loadAllData = function() {
         return { st, html: rewardHTML(r) + tail };
     }
     let built = false, builtUser = null, justClaimed = null;
+    const passTrackObserver = new ResizeObserver(layoutTrack);
     function build() {
         const { d, L, b, pct } = progress();
         const rows = Array.from({ length: MAXL }, (_, i) => {
@@ -10363,14 +10728,13 @@ loadAllData = function() {
             </div>
             <div class="lpg-head"><span>Free Pass</span><i></i><span class="pr">Pro Pass</span></div>
             <div class="lpg-list"><div class="lpg-track"><i class="lpg-fill"></i></div>${rows}</div>`;
-        body.classList.add('enter');
-        setTimeout(() => body.classList.remove('enter'), 1200);       // анимация появления рядов играет только один раз
         built = true; builtUser = currentUser.username;
-        new ResizeObserver(layoutTrack).observe(body.querySelector('.lpg-list'));   // высоты рядов меняются (картинки, кнопки): линия пересчитывается
+        passTrackObserver.disconnect();
+        passTrackObserver.observe(body.querySelector('.lpg-list'));   // высоты рядов меняются (картинки, кнопки): линия пересчитывается
     }
     // обновляются только изменившиеся части: награды не пропадают и не мигают
     function updatePage() {
-        if (!currentUser || loadingPage) return;
+        if (!currentUser) return;
         if (!built || builtUser !== currentUser.username) build();
         const { d, L, b, pct } = progress();
         body.querySelector('.lp-big').textContent = L;
@@ -10411,25 +10775,36 @@ loadAllData = function() {
         tr.style.height = (yN - y0) + 'px';
         fill.style.height = ((cur - y0) + (L < nodes.length ? pct / 100 * (nxt - cur) : 0)) + 'px';
     }
-    let loadingPage = false;
+    let passLoadTimer = 0;
+    let passCloseTimer = 0;
     function openPage() {
-        if (!checkAuth()) return;
-        built = false;
-        loadingPage = true;
-        content.innerHTML = '<div class="lpg-loading"><span class="lp-spin big"></span><b>Загружаем награды</b></div>';   // пока награды готовятся, крутится загрузка
+        if (!checkAuth() || (page.classList.contains('open') && !page.classList.contains('closing'))) return;
+        clearTimeout(passCloseTimer);
         page.classList.remove('closing');
         page.classList.add('open');
-        setTimeout(() => {
-            loadingPage = false;
+
+        if (built && builtUser === currentUser.username) {
             updatePage();
-            const cur = body.querySelector('.lpg-row.cur');
-            if (cur) body.scrollTop = Math.max(0, cur.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 330);
-        }, 700);
+            return;
+        }
+
+        body.scrollTop = 0;
+        content.hidden = true;
+        passLoading.hidden = false;
+        passLoadTimer = setTimeout(() => {
+            if (!page.classList.contains('open') || page.classList.contains('closing')) return;
+            if (!currentUser) { closePage(); return; }
+            updatePage();
+            content.hidden = false;
+            passLoading.hidden = true;
+            layoutTrack();
+        }, 330);
     }
     function closePage() {
         if (!page.classList.contains('open') || page.classList.contains('closing')) return;
         page.classList.add('closing');                              // страница плавно уезжает вниз
-        setTimeout(() => page.classList.remove('open', 'closing'), 430);
+        clearTimeout(passLoadTimer);
+        passCloseTimer = setTimeout(() => page.classList.remove('open', 'closing'), 430);
     }
     page.querySelector('.lpg-back').addEventListener('click', closePage);
     body.addEventListener('click', e => {
