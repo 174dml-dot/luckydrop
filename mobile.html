@@ -998,7 +998,7 @@ text-align: center;
 
         .withdraw-modal,
         .deposit-modal,
-        .promo-modal,
+
         .support-modal,
         .auth-modal,
         .item-drop-dialog,
@@ -1021,7 +1021,7 @@ text-align: center;
 
         .withdraw-modal.active,
         .deposit-modal.active,
-        .promo-modal.active,
+
         .support-modal.active,
         .auth-modal.active,
         .item-drop-dialog.active,
@@ -1068,7 +1068,7 @@ text-align: center;
 
 
 
-        .promo-close,
+
         .close-chat {
             position: absolute;
             top: 12px;
@@ -1183,29 +1183,6 @@ text-align: center;
             margin-bottom: 10px;
         }
         
-        .promo-input {
-            width: 100%;
-            padding: 12px;
-            border-radius: 16px;
-            background: #0a0a1a;
-            border: 2px solid #ffdd00;
-            color: #e0e0ff;
-            font-size: 16px;
-            margin-bottom: 20px;
-        }
-        
-        .promo-submit {
-            background: linear-gradient(145deg, #00d4ff, #ff007f);
-            border: none;
-            color: white;
-            font-weight: 800;
-            padding: 12px;
-            border-radius: 16px;
-            width: 100%;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
         .unread-badge {
             background: #ff007f;
             color: white;
@@ -1579,7 +1556,7 @@ top: 0;
 left: 0;
 right: 0;
 z-index: 99;
-background: linear-gradient(180deg, #0a0e1afb 54%, #0a0e1acc 85%, transparent) !important;
+background: transparent !important;
 backdrop-filter: none !important;
 -webkit-backdrop-filter: none !important;
 border-bottom: none !important;
@@ -1591,13 +1568,17 @@ justify-content: space-between;
 align-items: center;
 pointer-events: none;
 min-height: 62px;
-transition: transform .22s ease-out, opacity .16s ease-out;
+transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.header-hidden.show { transform: none; opacity: 1; pointer-events: auto; }
-.header { transition: opacity .16s ease-out, transform .22s ease-out; }
-.header.offscreen { opacity: 0; pointer-events: none; transform: translateY(-105%); }
-@media (prefers-reduced-motion: reduce) {
-    .header, .header-hidden { transition: none !important; }
+
+
+.header-hidden.show {
+transform: translateY(0);
+opacity: 1;
+pointer-events: auto;
+transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* Остальные стили без изменений */
@@ -1684,102 +1665,6 @@ animation: glowPulse 3s ease-in-out infinite;
 50% { box-shadow: 0 0 25px #ff007f; }
 }
 /* ========== ОБНОВЛЕННЫЕ СТИЛИ ДЛЯ МОДАЛКИ ПРОМОКОДА ========== */
-.promo-overlay {
-display: none;
-position: fixed;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
-background: rgba(0, 0, 0, 0.75);
-backdrop-filter: blur(8px);
--webkit-backdrop-filter: blur(8px);
-z-index: 599;
-opacity: 0;
-transition: opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.promo-overlay.active {
-display: block;
-opacity: 1;
-}
-
-.promo-overlay.closing {
-opacity: 0;
-transition: opacity 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-}
-
-/* ===== МОДАЛКА ПРОМОКОДА (АНАЛОГИЧНО case-page) ===== */
-.promo-modal {
-position: fixed;
-top: 50%;
-left: 50%;
-transform: translate(-50%, -50%) scale(0.9) translateY(30px);
-background: #1a102a;
-border: 4px solid #00d4ff;
-border-radius: 40px;
-padding: 25px;
-z-index: 600;
-width: 92%;
-max-width: 400px;
-max-height: 80vh;
-overflow-y: auto;
-display: none;
-box-shadow: 0 0 50px rgba(0, 212, 255, 0.5);
-opacity: 0;
-pointer-events: none;
-transition: none;
-}
-
-.promo-modal.active {
-display: block;
-animation: promoModalIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, pulse-border 3s infinite;
-pointer-events: auto;
-}
-
-@keyframes promoModalIn {
-0% {
-opacity: 0;
-transform: translate(-50%, -50%) scale(0.9) translateY(30px);
-}
-100% {
-opacity: 1;
-transform: translate(-50%, -50%) scale(1) translateY(0);
-}
-}
-
-/* ===== ЗЕРКАЛЬНАЯ АНИМАЦИЯ ЗАКРЫТИЯ ===== */
-@keyframes promoModalOut {
-0% {
-opacity: 1;
-transform: translate(-50%, -50%) scale(1) translateY(0);
-}
-100% {
-opacity: 0;
-transform: translate(-50%, -50%) scale(0.9) translateY(30px);
-}
-}
-
-/* Класс, который активирует анимацию закрытия */
-.promo-modal.closing {
-animation: promoModalOut 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards !important;
-pointer-events: none !important;
-}
-
-/* Затемнение тоже плавно исчезает */
-.promo-overlay.closing {
-opacity: 0;
-transition: opacity 0.4s ease-out;
-}
-
-.promo-modal.active {
-z-index: 1000;
-}
-
-.promo-overlay.active {
-z-index: 999;
-}
-
 /* ========== ЗАПРЕТ ВЫДЕЛЕНИЯ ТЕКСТА ========== */
 * {
 -webkit-user-select: none;
@@ -1794,108 +1679,6 @@ input, textarea, [contenteditable="true"] {
 -moz-user-select: text;
 -ms-user-select: text;
 user-select: text;
-}
-/* ===== АНИМАЦИЯ ДЛЯ ПРОГРЕСС-БАРА В БЕСКОНЕЧНОМ РЕЖИМЕ ===== */
-@keyframes progressMove {
-0% { background-position: 0% 0%; }
-100% { background-position: -200% 0%; }
-}
-/* ===== ПУЛЬСАЦИЯ ДЛЯ СУММЫ ===== */
-@keyframes rewardPulse {
-    0% {
-        transform: scale(1);
-        text-shadow: 0 0 20px rgba(255, 221, 0, 0.2);
-    }
-    50% {
-        transform: scale(1.08);
-        text-shadow: 0 0 35px rgba(255, 221, 0, 0.5), 0 0 60px rgba(255, 221, 0, 0.15);
-    }
-    100% {
-        transform: scale(1);
-        text-shadow: 0 0 20px rgba(255, 221, 0, 0.2);
-    }
-}
-
-/* Контейнер награды */
-#promoRewardContainer {
-    overflow: hidden;
-    max-height: 0;
-    opacity: 0;
-    margin: 0;
-    padding: 0;
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* Внутренний блок награды */
-#promoRewardInner {
-    background: rgba(255, 221, 0, 0.05);
-    border: 1px solid rgba(255, 221, 0, 0.15);
-    border-radius: 10px;
-    padding: 6px 14px;
-    text-align: center;
-    transform: scale(0.95) translateY(-5px);
-    opacity: 0;
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    margin-top: 4px;
-    margin-bottom: 8px;
-}
-
-/* Сумма с пульсацией */
-#rewardAmountDisplay {
-    display: inline-block;
-    animation: rewardPulse 1.2s ease-in-out infinite;
-    color: #ffdd00;
-    font-size: 22px;
-    font-weight: 800;
-    text-shadow: 0 0 20px rgba(255, 221, 0, 0.25);
-}
-/* ========== ФЕЙЕРВЕРК ========== */
-.firework-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 99999;
-    overflow: hidden;
-}
-
-.firework-particle {
-    position: absolute;
-    border-radius: 50%;
-    animation: fireworkExplode linear forwards;
-}
-
-@keyframes fireworkExplode {
-    0% {
-        transform: translate(0, 0) scale(1);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(var(--tx), var(--ty)) scale(0);
-        opacity: 0;
-    }
-}
-
-.firework-spark {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: white;
-    border-radius: 50%;
-    animation: sparkFade linear forwards;
-}
-
-@keyframes sparkFade {
-    0% {
-        transform: translate(0, 0) scale(1);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(var(--tx), var(--ty)) scale(0);
-        opacity: 0;
-    }
 }
 /* SVG иконка клевера */
 .clover-icon {
@@ -2123,8 +1906,6 @@ user-select: text;
 .open-btn .fas{font-family:"Font Awesome 6 Free"!important;font-weight:900!important}
 
 /* анимация смены вкладок навигации */
-.tab-content.active{animation:tabIn .4s cubic-bezier(.2,.8,.3,1) both}
-@keyframes tabIn{from{opacity:0;transform:translateX(var(--tab-dx,0px)) translateY(10px)}to{opacity:1;transform:none}}
 .nav-item.active i{animation:navPop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes navPop{0%{transform:scale(.8)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
 
@@ -2388,6 +2169,7 @@ body{background:transparent}
 @keyframes crPhOut{from{opacity:.6}to{opacity:0}}
 .cr-img img,.inventory-item-icon img{opacity:0;transition:opacity .5s ease}
 .cr-img.ok img,.inventory-item-icon.ok img{opacity:1}
+.cr-img:not(:has(img))::before,.inventory-item-icon:not(:has(img))::before{display:none}
 
 /* ===== v21 ===== */
 /* дуло заглушки АКР смотрит влево */
@@ -3205,7 +2987,12 @@ body.lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 
 
 /* ===== Новый вид шапки, шапки кейса и навигации, гирлянда ===== */
-body.pg-on .header-hidden, body.pg2-on .header-hidden{z-index:320!important}
+body.pg-on{padding-top:var(--hdr-h,64px)}
+body.pg-on .header{display:none!important}
+body.pg-on .header-hidden{display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;z-index:99;background:linear-gradient(180deg,rgba(10,14,26,.94),rgba(10,14,26,0))!important}
+body.pg-on .header-hidden{z-index:320!important}
+body.pg2-on .header-hidden{z-index:320!important}
+body.pg2-on .header-hidden{background:linear-gradient(180deg,rgba(10,14,26,.94),rgba(10,14,26,0))!important}
 .header{border-bottom:none!important;border-radius:0 0 26px 26px!important;background:linear-gradient(180deg,rgba(20,24,56,.97),rgba(9,11,28,.97))!important;box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.07)!important}
 .header::after,.case-page-header::after{content:'';position:absolute;left:22px;right:22px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#00d4ff 28%,#ff007f 72%,transparent);opacity:.95;pointer-events:none}
 .case-page-header{border-bottom:none!important;border-radius:0 0 26px 26px!important;background:linear-gradient(180deg,rgba(20,24,56,.97),rgba(9,11,28,.97))!important;box-shadow:0 10px 28px rgba(0,0,0,.5)!important}
@@ -3261,13 +3048,13 @@ body.pg-on .header-hidden, body.pg2-on .header-hidden{z-index:320!important}
 .lp-pct{position:absolute;right:-7px;bottom:-5px;padding:1px 5px;border-radius:8px;font-size:9px;font-weight:800;color:#04210f;background:#44ff88}
 
 /* промокод */
-.promo-modal{background:linear-gradient(180deg,#171a38,#0d0f22)!important;border:1px solid rgba(0,212,255,.4)!important;border-radius:26px!important;padding:18px 16px 16px!important;box-shadow:0 24px 60px rgba(0,0,0,.65)!important;animation:mdIn .4s cubic-bezier(.2,.9,.3,1.1) both!important;text-align:left!important}
-.promo-modal .md-head{padding-right:34px}
-.promo-close{position:absolute!important;top:14px!important;right:14px!important;width:34px;height:34px;display:flex!important;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.07)!important;color:#ff6b9a!important;font-size:22px;line-height:1;cursor:pointer}
-.promo-input{display:block;width:100%!important;box-sizing:border-box;background:rgba(10,10,26,.7)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:14px!important;color:#fff!important;padding:13px 14px!important;font-size:16px;letter-spacing:.06em;outline:none;transition:border-color .25s,box-shadow .25s}
-.promo-input:focus{border-color:#00d4ff!important;box-shadow:0 0 0 3px rgba(0,212,255,.15)}
-.promo-submit{display:block!important;width:100%!important;margin:12px 0 0!important;padding:13px!important;border:none!important;border-radius:16px!important;font-size:15px!important;font-weight:800!important;color:#fff!important;background:linear-gradient(135deg,#00d4ff,#ff007f)!important;box-shadow:0 4px 0 #1a0a1a!important;animation:none!important}
-.promo-overlay.active{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+
+
+
+
+
+
+
 
 /* крышка кейса со скруглёнными углами */
 .cl-top{border-radius:12px}
@@ -3277,14 +3064,14 @@ body.pg-on .header-hidden, body.pg2-on .header-hidden{z-index:320!important}
 
 
 /* ===== Правки: компактная шапка на страницах, промокод, оформление ===== */
-.promo-modal{width:88%!important;max-width:400px!important;padding:20px 18px 18px!important;border-radius:26px!important}
-.promo-modal .md-head{margin-bottom:14px;gap:12px;padding-right:36px}
-.promo-modal .md-ic{flex:0 0 46px;height:46px;border-radius:15px;font-size:20px}
-.promo-modal .md-t b{font-size:19px}
-.promo-modal .md-t span{font-size:12.5px;margin-top:3px}
-.promo-close{width:34px!important;height:34px!important;top:14px!important;right:14px!important;font-size:23px!important}
-.promo-input{padding:14px 14px!important;font-size:16px!important;border-radius:14px!important}
-.promo-submit{padding:14px!important;font-size:15.5px!important;border-radius:16px!important;margin-top:12px!important}
+
+
+
+
+
+
+
+
 
 /* ник: цвета, градиенты, корона Pro Pass */
 .nk-g{background:var(--g);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:nkShine 4s linear infinite}
@@ -3341,12 +3128,12 @@ body.pg-on .header-hidden, body.pg2-on .header-hidden{z-index:320!important}
 .rb-av.has-ic .clover-icon{width:100%;height:100%}
 
 /* окно промокода: плавное появление и закрытие */
-.promo-overlay{display:block!important;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s!important}
-.promo-overlay.active{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .45s ease!important}
-.promo-overlay.active.closing{opacity:0}
-.promo-modal{display:block!important;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,-44%) scale(.94)!important;animation:none!important;transition:opacity .4s ease,transform .55s cubic-bezier(.22,1,.36,1),visibility 0s .55s!important}
-.promo-modal.active{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)!important;transition:opacity .4s ease,transform .6s cubic-bezier(.22,1,.36,1)!important}
-.promo-modal.active.closing{opacity:0;transform:translate(-50%,-47%) scale(.96)!important;animation:none!important;pointer-events:none!important;transition:opacity .35s ease,transform .45s cubic-bezier(.4,0,.2,1)!important}
+
+
+
+
+
+
 
 
 /* ===== Правки: инвентарь, оформление, поддержка, плавные окна ===== */
@@ -3436,7 +3223,7 @@ body.pg-on .header-hidden, body.pg2-on .header-hidden{z-index:320!important}
     --mobile-text: #f1f2ff;
     --mobile-muted: #aeb6d9;
 }
-html, body { overflow-x: clip; }
+
 html { overflow-anchor: none; }
 .header { border-radius: 0 0 22px 0 !important; }
 .content { width: 100%; max-width: 680px; padding: 22px 14px calc(106px + env(safe-area-inset-bottom, 0px)); }
@@ -3577,19 +3364,6 @@ html { overflow-anchor: none; }
 #freeTab .case-price { letter-spacing: 0; }
 :is(#casesTab, #freeTab) .discount-badge { animation: none !important; }
 
-.mobile-loading[hidden], #lpgContent[hidden] { display: none !important; }
-.mobile-loading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 12px;
-    color: #e0e0ff;
-    font-weight: 750;
-    font-size: 13px;
-}
-.mobile-picker-stage > * { grid-area: 1 / 1; }
-.mobile-picker-stage.loading .games-grid-modern { visibility: hidden; pointer-events: none; }
 .mobile-picker-stage {
     display: grid;
     max-height: calc(100dvh - var(--nav-h, 62px) - env(safe-area-inset-bottom, 0px) - 62px);
@@ -3597,7 +3371,7 @@ html { overflow-anchor: none; }
     overscroll-behavior: contain;
 }
 .gs-overlay { touch-action: none; }
-.mobile-pass-loading { min-height: min(260px, 48vh); }
+
 .lpg-head, .lpg-row { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 8px; }
 .lpg-cell {
     width: 100%;
@@ -3676,7 +3450,7 @@ html { overflow-anchor: none; }
     .tw-cols, .rb-cols { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .mobile-loading .lp-spin, .rb-row.new { animation: none; }
+    .rb-row.new { animation: none; }
 }
 :where(.mobile-theme-tabs button,#promoBigBtn,#lpBanner,.upg-case-link,#casesTab .case-item,#freeTab .case-item):focus-visible {
     outline: 2px solid #7fe8ff;
@@ -3693,6 +3467,78 @@ html { overflow-anchor: none; }
 @media (orientation: landscape) and (max-height: 600px) {
     :is(#casesTab, #freeTab) .cases-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+</style>
+<style>
+#navigationCover {
+    position: fixed;
+    inset: 0;
+    z-index: 980;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    background: #111429;
+    color: #e2e6ff;
+    font-size: 14px;
+}
+#navigationCover[hidden] { display: none; }
+.view-preparing :is(.tab-content.active,.upg-page,.craft-page,.lp-page,.pg-page,.games-sheet,.profile-panel,.case-page.active) {
+    animation: none !important;
+    transition: none !important;
+}
+.catalog-stats { margin: 22px 0 8px; padding: 16px; border: 1px solid var(--mobile-border); border-radius: 16px; background: #141833; }
+.catalog-stats h2 { color: var(--mobile-text); font-size: 18px; margin: 0 0 3px; }
+.catalog-stats p { color: var(--mobile-muted); font-size: 12px; }
+.catalog-stats dl { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0,1fr); gap: 12px; margin: 14px 0 0; }
+.catalog-stats dl > div { min-width: 0; border-top: 1px solid #8ea5ff35; padding-top: 10px; }
+.catalog-stats dt { color: #bdc4de; font-size: 12px; }
+.catalog-stats dd { margin: 3px 0 0; color: #f1f2ff; font-weight: 750; font-size: clamp(17px, 5vw, 24px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.catalog-stats dl > div:first-child dd { color: #9debdc; }
+.coupon-dialog {
+    box-sizing: border-box;
+    width: min(396px, calc(100% - 24px));
+    margin: auto auto max(12px,env(safe-area-inset-bottom));
+    bottom: var(--coupon-inset, 0px);
+    max-height: calc(var(--coupon-height, 100dvh) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px;
+    color: #f2edff;
+    background: linear-gradient(145deg,#302344,#181b36 55%);
+    border: 1px solid #ae87d969;
+    border-radius: 22px;
+    box-shadow: 0 16px 54px #090814a6;
+}
+.coupon-dialog::backdrop { background: #070a18b8; }
+.coupon-dialog[open] { animation: couponIn .22s ease-out; }
+@keyframes couponIn { from { opacity: 0; transform: translateY(14px); } }
+.coupon-dialog header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.coupon-dialog h2 { font-size: 21px; }
+#closePromo { margin-left: auto; width: 40px; height: 40px; border: 0; border-radius: 12px; font-size: 23px; color: #ddd1f2; background: #ffffff0d; }
+.coupon-dialog label { display: block; margin-bottom: 7px; font-size: 13px; color: #d2c8e8; }
+#promoCode { box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #9d8abd80; border-radius: 12px; background: #111427; color: white; font: inherit; font-size: 16px; }
+#promoCode:focus-visible { outline: 2px solid #d4acff; outline-offset: 2px; }
+#submitPromo { width: 100%; min-height: 46px; margin-top: 14px; border: 0; border-radius: 12px; background: #d7bdff; color: #251937; font: inherit; font-weight: 750; cursor: pointer; }
+#promoFeedback:not(:empty) { margin-top: 12px; color: #ffc0ce; font-size: 14px; line-height: 1.45; }
+#promoFeedback.success { color: #99ebd6; }
+@media (min-width:600px), (orientation:landscape) { .coupon-dialog { margin: auto; } }
+@media (hover:hover) and (pointer:fine) {
+    :where(button, [role=button], .nav-item, .game-app-card, .profile-tab, .pf-tile, .profile-menu-item):not(:disabled):hover {
+        filter: brightness(1.16);
+        translate: 0 -2px;
+    }
+}
+:where(button,[role=button],.nav-item,.game-app-card,.profile-tab,.pf-tile,.profile-menu-item):not(:disabled):active { scale: .97; }
+@media (prefers-reduced-motion:no-preference) {
+    :is(button,[role=button],.nav-item,.game-app-card,.profile-tab,.pf-tile,.profile-menu-item):not(:disabled):is(:hover,:focus-visible,:active) {
+        transition: translate .16s, filter .16s, scale .12s, background-color .16s, transform .16s;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .coupon-dialog[open], #navigationCover .lp-spin { animation: none; }
+    :where(button,[role=button],.nav-item,.game-app-card,.profile-tab,.pf-tile,.profile-menu-item):is(:hover,:active) { translate:none; scale:none; }
+}
+
 </style>
 </head>
 <body>
@@ -3799,6 +3645,7 @@ html { overflow-anchor: none; }
     </div>
 </div>
 
+    <div id="navigationCover" role="status" hidden><span class="lp-spin big" aria-hidden="true"></span><span>Загрузка…</span></div>
     <!-- ========== ОСНОВНОЙ КОНТЕНТ ========== -->
     <div class="content">
         <div class="tab-content active" id="casesTab">
@@ -3830,6 +3677,15 @@ html { overflow-anchor: none; }
                 <div class="category-title">Явления</div>
                 <div class="cases-grid" id="phenomenaCasesGrid"></div>
             </div>
+            <section class="catalog-stats" aria-labelledby="statsHeading">
+                <h2 id="statsHeading">Статистика</h2><p>По сохранённым данным этого браузера</p>
+                <dl>
+                    <div><dt>Выведено</dt><dd id="statPaid">0 Ł</dd></div>
+                    <div><dt>Пользователи</dt><dd id="statUsers">0</dd></div>
+                    <div><dt>Выводы завершены</dt><dd id="statDone">0</dd></div>
+                    <div><dt>Заявки в ожидании</dt><dd id="statPending">0</dd></div>
+                </dl>
+            </section>
         </div>
 
         <div class="tab-content" id="freeTab">
@@ -3879,16 +3735,16 @@ html { overflow-anchor: none; }
         LuckyDrop не гарантирует вывод средств
     </div>
 
-    <!-- Затемнение для промокода -->
-<div class="promo-overlay" id="promoOverlay"></div>
-
-<!-- Модальное окно промокода -->
-<div class="promo-modal" id="promoModal">
-    <span class="promo-close" id="closePromo">&times;</span>
-    <div class="md-head"><div class="md-ic warn"><i class="fas fa-ticket-alt"></i></div><div class="md-t"><b>Промокод</b><span>Введи код и получи бонус</span></div></div>
-    <input type="text" class="promo-input" id="promoCode" placeholder="Введи промокод" autocomplete="off" autocapitalize="characters">
-    <button class="promo-submit" id="submitPromo">Активировать</button>
-</div>
+    <dialog id="promoModal" class="coupon-dialog" aria-labelledby="couponTitle">
+        <header><span class="promo-mark" aria-hidden="true">%</span><h2 id="couponTitle">Промокод</h2>
+            <button type="button" id="closePromo" aria-label="Закрыть">×</button></header>
+        <form>
+            <label for="promoCode">Код для активации</label>
+            <input id="promoCode" autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus>
+            <button type="submit" id="submitPromo">Активировать код</button>
+            <p id="promoFeedback" role="status"></p>
+        </form>
+    </dialog>
 
     <!-- ========== МОДАЛЬНОЕ ОКНО УВЕДОМЛЕНИЙ ========== -->
     <div class="notifications-modal pg-page" id="notificationsModal">
@@ -4322,117 +4178,66 @@ const RARITY_COLORS = {
     'Arcane': '#ff2244', // Красный
     '': '#ffdd00' // Золотой (если редкость не указана)
 };
-// ========== ФУНКЦИЯ ФЕЙЕРВЕРКА ==========
-function fireFirework(particlesCount, xOffset, yOffset) {
-    particlesCount = particlesCount || 45;
-    xOffset = xOffset || 0;
-    yOffset = yOffset || 0;
-    
-    const container = document.createElement('div');
-    container.className = 'firework-container';
-    document.body.appendChild(container);
-    
-    // Ищем блок с наградой в центре
-    const rewardInner = document.getElementById('promoRewardInner');
-    let centerX, centerY;
-    
-    if (rewardInner) {
-        // Используем позицию награды
-        const rect = rewardInner.getBoundingClientRect();
-        centerX = rect.left + rect.width / 2 + xOffset;
-        centerY = rect.top + rect.height / 2 + yOffset;
-    } else {
-        // Запасной вариант - центр экрана
-        centerX = window.innerWidth / 2 + xOffset;
-        centerY = window.innerHeight / 2 + yOffset;
-    }
-    
-    const colors = [
-        '#ff007f', '#00d4ff', '#ffdd00', '#ff4444',
-        '#44ff44', '#ff8800', '#aa44ff', '#ff44aa',
-        '#44ffaa', '#ffaa44', '#44aaff', '#ff4466',
-        '#ff00ff', '#00ffff', '#ffffff'
-    ];
-    
-    const fragment = document.createDocumentFragment();
-    
-    var actualCount = Math.min(particlesCount, 45);
-    for (var i = 0; i < actualCount; i++) {
-        var angle = Math.random() * Math.PI * 2;
-        var distance = Math.random() * 180 + 20;
-        var speed = Math.random() * 0.6 + 0.3;
-        
-        var tx = Math.cos(angle) * distance * speed;
-        var ty = Math.sin(angle) * distance * speed - Math.random() * 30;
-        
-        var color = colors[Math.floor(Math.random() * colors.length)];
-        var size = Math.random() * 6 + 3;
-        var duration = Math.random() * 0.8 + 0.5;
-        var delay = Math.random() * 0.06;
-        
-        var particle = document.createElement('div');
-        particle.className = 'firework-particle';
-        particle.style.cssText = 'left: ' + centerX + 'px; top: ' + centerY + 'px; width: ' + size + 'px; height: ' + size + 'px; background: ' + color + '; box-shadow: 0 0 ' + (size * 2) + 'px ' + color + ', 0 0 ' + (size * 3) + 'px ' + color + '44; --tx: ' + tx + 'px; --ty: ' + ty + 'px; animation-duration: ' + duration + 's; animation-delay: ' + delay + 's; will-change: transform, opacity;';
-        fragment.appendChild(particle);
-    }
-    
-    var sparkCount = Math.floor(actualCount * 0.35);
-    for (var j = 0; j < sparkCount; j++) {
-        var angle2 = Math.random() * Math.PI * 2;
-        var distance2 = Math.random() * 50 + 10;
-        var tx2 = Math.cos(angle2) * distance2;
-        var ty2 = Math.sin(angle2) * distance2 - Math.random() * 20;
-        
-        var spark = document.createElement('div');
-        spark.className = 'firework-spark';
-        spark.style.cssText = 'left: ' + (centerX + (Math.random() - 0.5) * 15) + 'px; top: ' + (centerY + (Math.random() - 0.5) * 15) + 'px; width: ' + (Math.random() * 2 + 1) + 'px; height: ' + (Math.random() * 2 + 1) + 'px; background: ' + (Math.random() > 0.5 ? '#ffdd00' : '#ffffff') + '; --tx: ' + tx2 + 'px; --ty: ' + ty2 + 'px; animation-duration: ' + (Math.random() * 0.5 + 0.3) + 's; animation-delay: ' + (Math.random() * 0.06) + 's; will-change: transform, opacity;';
-        fragment.appendChild(spark);
-    }
-    
-    container.appendChild(fragment);
-    
-    setTimeout(function() {
-        if (container.parentNode) {
-            container.remove();
-        }
-    }, 1800);
-}
-
-// ========== ДВА ФЕЙЕРВЕРКА ПО КРАЯМ НАГРАДЫ ==========
-function fireDoubleFirework() {
-    // Ждём появления награды
-    setTimeout(function() {
-        var rewardInner = document.getElementById('promoRewardInner');
-        
-        if (rewardInner) {
-            var rect = rewardInner.getBoundingClientRect();
-            var rewardWidth = rect.width;
-            
-            // Левый фейерверк (слева от награды)
-            var leftOffset = -(rewardWidth / 2 + 50);
-            fireFirework(40, leftOffset, 0);
-            
-            // Правый фейерверк (справа от награды) - через 200мс
-            setTimeout(function() {
-                var rightOffset = rewardWidth / 2 + 50;
-                fireFirework(40, rightOffset, 0);
-            }, 200);
-        } else {
-            // Если награда не найдена - используем центр экрана
-            var rewardWidth = 300;
-            var leftOffset = -(rewardWidth / 2 + 50);
-            fireFirework(35, leftOffset, 0);
-            setTimeout(function() {
-                var rightOffset = rewardWidth / 2 + 50;
-                fireFirework(35, rightOffset, 0);
-            }, 200);
-        }
-    }, 400);
-}
         let balance = 0;
         let inventory = [];
         let notifications = (() => { try { return JSON.parse(localStorage.getItem('notifications')) || []; } catch (e) { return []; } })();
         const escHtml = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Group the work of one navigation gesture and paint the loading state first.
+let pendingNavigation = null;
+const navigationCover = document.getElementById('navigationCover');
+const routeControls = [
+    '.nav-item', '.game-app-card', '#profileBtn', '#hiddenProfileBtn', '#closeProfile',
+    '#lpBanner', '#passMenuBtn', '.lpp-open', '.lpg-back', '.pg-back',
+    '#casesTab [data-case-id]', '#freeTab [data-free-id]', '#backToMain',
+    '.upg-case-link', '.upg-tocases', '#inventoryBtn', '#styleBtn', '#withdrawBtn',
+    '#supportBtn', '#notificationsBtn', '#depositBtn', '.profile-tab', '.gs-overlay', '#profileOverlay'
+].join(',');
+const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+function afterNavigationPaint(action) {
+    if (pendingNavigation?.collecting) pendingNavigation.actions.push(action);
+    else action();
+}
+async function beginNavigation() {
+    const route = { actions: [], collecting: true };
+    const earliestReveal = performance.now() + 135;
+    pendingNavigation = route;
+    navigationCover.hidden = false;
+    document.body.classList.add('view-preparing');
+    try {
+        await nextFrame();
+        await nextFrame();
+        if (route !== pendingNavigation) return;
+        route.collecting = false;
+        for (const action of route.actions) action();
+        await nextFrame();
+        await nextFrame();
+        // Existing case and pass exits finish their cleanup before the next view appears.
+        while (route === pendingNavigation &&
+              (performance.now() < earliestReveal || document.querySelector('#casePage.closing,.lp-page.closing'))) await nextFrame();
+    } finally {
+        if (route === pendingNavigation) {
+            pendingNavigation = null;
+            document.body.classList.remove('view-preparing');
+            navigationCover.hidden = true;
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const selectors = ['.auth-modal.active', '#profilePanel.active', '.games-sheet.open',
+                    '.pg-page.active', '.lp-page.open', '.upg-page.open', '.craft-page.active',
+                    '#casePage.active', '.tab-content.active'];
+                const page = selectors.map(s => document.querySelector(s)).find(Boolean);
+                page?.animate([{opacity:.35, translate:'0 6px'}, {opacity:1, translate:'0 0'}],
+                    {duration:220, easing:'cubic-bezier(.22,1,.36,1)'});
+            }
+        }
+    }
+}
+document.addEventListener('click', event => {
+    const control = event.target.closest(routeControls);
+    if (!control || control.disabled) return;
+    if (pendingNavigation && control.matches('.gs-overlay,#profileOverlay')) return;
+    if (!pendingNavigation && control.matches('.nav-item.active') && !document.querySelector('.games-sheet.open,.pg-page.active,.upg-page.open,.craft-page.active,.lp-page.open,#casePage.active')) return;
+    beginNavigation();
+}, true);
+
         let lastActiveTab = 'cases';
         let lockedScrollY = null;
         let isSpinning = false;
@@ -4622,7 +4427,7 @@ items: rainbowItems
         const profileUsername = document.getElementById('profileUsername');
         const promoModal = document.getElementById('promoModal');
         const closePromo = document.getElementById('closePromo');
-        const submitPromo = document.getElementById('submitPromo');
+
         const promoCode = document.getElementById('promoCode');
         const inventoryBtn = document.getElementById('inventoryBtn');
         const inventoryModal = document.getElementById('inventoryModal');
@@ -4750,6 +4555,7 @@ items: rainbowItems
         users = JSON.parse(localStorage.getItem('users')) || [];
         bannedUsers = JSON.parse(localStorage.getItem('bannedUsers')) || [];
         withdrawRequests = JSON.parse(localStorage.getItem('withdrawRequests')) || [];
+        updateCatalogStats();
         supportMessages = JSON.parse(localStorage.getItem('supportMessages')) || [];
         
         let savedPromoCodes = JSON.parse(localStorage.getItem('promoCodes')) || {};
@@ -4795,7 +4601,19 @@ items: rainbowItems
         }
 
         // ========== СОХРАНЕНИЕ ДАННЫХ В LOCALSTORAGE ==========
+        function updateCatalogStats() {
+            const paid = withdrawRequests.filter(r => r.status === 'completed');
+            const amount = paid.reduce((sum,r) => sum + (Number(r.amount) || 0), 0);
+            const stats = {statPaid: amount.toLocaleString('ru-RU', {maximumFractionDigits: 2}) + ' Ł',
+                statUsers: users.length, statDone: paid.length,
+                statPending: withdrawRequests.filter(r => r.status === 'pending').length};
+            for (const [id,value] of Object.entries(stats)) {
+                const field = document.getElementById(id);
+                if (field.textContent !== String(value)) field.textContent = value;
+            }
+        }
         function saveAllData() {
+    updateCatalogStats();
     localStorage.setItem('users', JSON.stringify(users));
     localStorage.setItem('bannedUsers', JSON.stringify(bannedUsers));
     localStorage.setItem('withdrawRequests', JSON.stringify(withdrawRequests));
@@ -4913,6 +4731,9 @@ items: rainbowItems
         }
 
         function openProfile() {
+            afterNavigationPaint(showProfile);
+        }
+        function showProfile() {
             profilePanel.classList.add('active');
             profileOverlay.classList.add('active');
             updateWithdrawHistory();
@@ -4943,42 +4764,6 @@ items: rainbowItems
         }
 
         // ========== ПРЕДЗАГРУЗКА ВСЕХ ИЗОБРАЖЕНИЙ ==========
-        function preloadAllImages() {
-            const allItems = [...beginnerItems, ...cheapItems, ...fireItems, ...airItems, ...lightningItems, ...waterItems, ...landItems, ...rainbowItems];
-            const imageUrls = [];
-            
-            allItems.forEach(item => {
-                if (item.icon && (item.icon.endsWith('.png') || item.icon.endsWith('.jpg') || item.icon.endsWith('.jpeg'))) {
-                    imageUrls.push(item.icon);
-                }
-            });
-            
-            cases.forEach(c => {
-                if (c.icon && (c.icon.endsWith('.png') || c.icon.endsWith('.jpg') || c.icon.endsWith('.jpeg'))) {
-                    imageUrls.push(c.icon);
-                }
-            });
-            
-            console.log(`🖼 Предзагрузка ${imageUrls.length} изображений...`);
-            
-            let loadedCount = 0;
-            
-            imageUrls.forEach(url => {
-                const img = new Image();
-                img.onload = () => {
-                    loadedCount++;
-                    if (loadedCount === imageUrls.length) {
-                        console.log('✅ Все изображения предзагружены!');
-                    }
-                };
-                img.onerror = () => {
-                    loadedCount++;
-                    console.warn(`❌ Не удалось загрузить: ${url}`);
-                };
-                img.src = url;
-            });
-        }
-
         function renderCases() {
             const basicCases = cases.filter(c => c.id === 'beginner' || c.id === 'cheap');
             const elementsCases = cases.filter(c => c.id === 'fire' || c.id === 'water' || c.id === 'land' || c.id === 'air');
@@ -5009,7 +4794,7 @@ items: rainbowItems
             e.stopPropagation();
             if (!checkAuth()) return;
             const caseData = cases.find(c => c.id === item.dataset.caseId);
-            if (caseData) openCasePage(caseData);
+            if (caseData) afterNavigationPaint(() => openCasePage(caseData));
         });
 
         function checkAuth() {
@@ -5776,7 +5561,7 @@ if (caseData.id === 'air') {
                 } else if (tabId === 'profile') {
                     openProfile();
                 } else {
-                    switchTab(tabId);
+                    afterNavigationPaint(() => switchTab(tabId));
                 }
             });
         });
@@ -6038,373 +5823,81 @@ youGetPrice.textContent = '0 Ł';
 
         // ========== ФУНКЦИИ ДЛЯ ПРОМОКОДА ==========
 
+function fitPromoViewport() {
+    const viewport = window.visualViewport;
+    if (!promoModal.open || !viewport) return;
+    promoModal.style.setProperty('--coupon-height', viewport.height + 'px');
+    promoModal.style.setProperty('--coupon-inset', Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + 'px');
+}
 function openPromoModal() {
-if (!currentUser) {
-showNotification('❌ Сначала войди в аккаунт!', 'bad');
-openAuthModal();
-return;
+    if (!checkAuth() || promoModal.open) return;
+    promoCode.value = '';
+    showPromoResult('');
+    promoModal.showModal();
+    promoModal.classList.add('active');
+    fitPromoViewport();
+    window.visualViewport?.addEventListener('resize', fitPromoViewport);
+    window.visualViewport?.addEventListener('scroll', fitPromoViewport);
 }
-
-const modal = document.getElementById('promoModal');
-const overlay = document.getElementById('promoOverlay');
-
-// ★★★ УБИРАЕМ КЛАСС CLOSING, ЕСЛИ ОН ОСТАЛСЯ ОТ ПРЕДЫДУЩЕГО ЗАКРЫТИЯ ★★★
-modal.classList.remove('closing');
-overlay.classList.remove('closing');
-
-// Показываем оверлей и модалку
-overlay.classList.add('active');
-modal.classList.add('active');
-
-}
-
 function closePromoModal() {
-const modal = document.getElementById('promoModal');
-const overlay = document.getElementById('promoOverlay');
-
-// ★★★ ПРОВЕРКА: если модалка уже не активна — ничего не делаем ★★★
-if (!modal || !modal.classList.contains('active')) return;
-
-// ★★★ ДОБАВЛЯЕМ КЛАССЫ ДЛЯ ЗАПУСКА АНИМАЦИИ ЗАКРЫТИЯ ★★★
-modal.classList.add('closing');
-overlay.classList.add('closing');
-
-// ★★★ ЖДЁМ ОКОНЧАНИЯ АНИМАЦИИ (500 МС) И СКРЫВАЕМ ★★★
-setTimeout(() => {
-// Убираем все классы
-modal.classList.remove('active', 'closing');
-overlay.classList.remove('active', 'closing');
-
-
-// Очищаем поле ввода
-const promoCodeInput = document.getElementById('promoCode');
-if (promoCodeInput) promoCodeInput.value = '';
-}, 500); // ← 500 МС = 0.5 СЕКУНДЫ (СОВПАДАЕТ С АНИМАЦИЕЙ В CSS)
+    if (promoModal.open) promoModal.close();
 }
-
-// ========== ОСТАЛЬНОЙ КОД ПРОМОКОДА ==========
-// ===== НОВОЕ: Полностью переписанный обработчик промокода =====
-// ===== Поддерживает: обычные промокоды (на баланс) + промокоды на скидку =====
-// ===== НОВОЕ: Обработчик промокода с единым стилем награды =====
-if (submitPromo) {
-    submitPromo.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        
-        if (!currentUser) {
-            showNotification('❌ Сначала войди в аккаунт!', 'bad');
-            return;
-        }
-        
-        const code = promoCode.value.trim().toUpperCase();
-        if (!code) {
-            showNotification('❌ Введи промокод!', 'bad');
-            return;
-        }
-        
-        loadAllData();
-        loadDiscounts();
-        
-        const deviceKey = `device_promo_${code}`;
-        let deviceUsage = parseInt(localStorage.getItem(deviceKey)) || 0;
-        
-        if (deviceUsage >= 5) {
-            showNotification('❌ Лимит использования этого промокода на устройстве исчерпан (5 раз)!', 'bad');
-            return;
-        }
-        
-        if (usedPromoCodes[currentUser.username] && usedPromoCodes[currentUser.username].includes(code)) {
-            showNotification('❌ Ты уже активировал этот промокод!', 'bad');
-            return;
-        }
-        
-        if (!promoCodes[code]) {
-            showNotification('❌ Такого промокода не существует!', 'bad');
-            return;
-        }
-        
-        const promo = promoCodes[code];
-        
-        const currentUses = promoCodeUsage[code] || 0;
-        if (promo.maxUses !== Infinity && currentUses >= promo.maxUses) {
-            showNotification('❌ Этот промокод больше недействителен! Лимит использований исчерпан.', 'bad');
-            return;
-        }
-        
-        // ==========================================
-        // ОБРАБОТКА: ПРОМОКОД НА СКИДКУ
-        // ==========================================
-        if (promo.type === 'case_discount') {
-            
-            if (activeDiscounts[currentUser.username] && !activeDiscounts[currentUser.username].used) {
-                showNotification('❌ У тебя уже есть активная скидка! Используй её сначала.', 'bad');
-                return;
-            }
-            
-            const caseData = cases.find(c => c.id === promo.caseId);
-            if (!caseData) {
-                showNotification('❌ Кейс не найден!', 'bad');
-                return;
-            }
-            
-            activeDiscounts[currentUser.username] = {
-                caseId: promo.caseId,
-                used: false,
-                activatedAt: Date.now()
-            };
-            saveDiscounts();
-            
-            if (!usedPromoCodes[currentUser.username]) {
-                usedPromoCodes[currentUser.username] = [];
-            }
-            usedPromoCodes[currentUser.username].push(code);
-            
-            promoCodeUsage[code] = (promoCodeUsage[code] || 0) + 1;
-deviceUsage++;
-localStorage.setItem(deviceKey, deviceUsage);
-saveAllData();
-
-// ← ДОБАВЬ: сразу обновляем карточки кейсов, чтобы скидка применилась мгновенно
-renderCases();
-
-const oldContainer = document.getElementById('promoRewardContainer');
-            if (oldContainer) oldContainer.remove();
-            
-            const rewardContainer = document.createElement('div');
-            rewardContainer.id = 'promoRewardContainer';
-            rewardContainer.style.cssText = `
-                overflow: hidden;
-                max-height: 0;
-                opacity: 0;
-                margin: 0;
-                padding: 0;
-                transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            `;
-            
-            const promoInput = document.querySelector('.promo-input');
-            if (promoInput) {
-                promoInput.parentNode.insertBefore(rewardContainer, promoInput.nextSibling);
-            }
-            
-            rewardContainer.innerHTML = `
-                <div style="
-                    background: rgba(255, 221, 0, 0.05);
-                    border: 1px solid rgba(255, 221, 0, 0.15);
-                    border-radius: 10px;
-                    padding: 6px 14px;
-                    text-align: center;
-                    transform: scale(0.95) translateY(-5px);
-                    opacity: 0;
-                    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-                    margin-top: 1px;
-                    margin-bottom: 15px;
-                " id="promoRewardInner">
-                    <div style="display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap;">
-                        <span style="color: #8a8aaa; font-size: 11px;">Промокод</span>
-                        <span style="color: #ffdd00; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">'${code}'</span>
-                        <span style="color: #8a8aaa; font-size: 11px;">активирован!</span>
-                        <span style="color: #8a8aaa; font-size: 11px;">·</span>
-                        <span style="color: #8a8aaa; font-size: 11px;">Вы получили</span>
-                        <span style="
-                            color: #00ff00; 
-                            font-size: 22px; 
-                            font-weight: 800;
-                            display: inline-block;
-                            animation: rewardPulse 1.2s ease-in-out infinite;
-                            text-shadow: 0 0 20px rgba(0, 255, 0, 0.25);
-                        " id="rewardAmountDisplay">
-                            -100%
-                        </span>
-                        <span style="color: #8a8aaa; font-size: 11px;">на кейс</span>
-                        <span style="color: #00d4ff; font-size: 13px; font-weight: 700;">"${caseData.name}"</span>
-                    </div>
-                </div>
-            `;
-            
-            requestAnimationFrame(() => {
-                rewardContainer.style.maxHeight = '70px';
-                rewardContainer.style.opacity = '1';
-                
-                const inner = document.getElementById('promoRewardInner');
-                if (inner) {
-                    setTimeout(() => {
-                        inner.style.transform = 'scale(1) translateY(0)';
-                        inner.style.opacity = '1';
-                    }, 30);
-                }
-            });
-            
-            setTimeout(fireDoubleFirework, 100);
-            
-            promoCode.value = '';
-            
-            submitPromo.disabled = true;
-            submitPromo.style.opacity = '0.5';
-            
-            // ★★★ УБИРАЕМ АВТОМАТИЧЕСКОЕ ЗАКРЫТИЕ ★★★
-            // Просто скрываем награду через 4 секунды, но окно не закрываем
-            setTimeout(() => {
-                const inner = document.getElementById('promoRewardInner');
-                if (inner) {
-                    inner.style.transform = 'scale(0.95) translateY(-5px)';
-                    inner.style.opacity = '0';
-                }
-                
-                setTimeout(() => {
-                    if (rewardContainer) {
-                        rewardContainer.style.maxHeight = '0';
-                        rewardContainer.style.opacity = '0';
-                        
-                        setTimeout(() => {
-                            if (rewardContainer.parentNode) {
-                                rewardContainer.remove();
-                            }
-                            submitPromo.disabled = false;
-                            submitPromo.style.opacity = '1';
-                            
-                            // ★★★ НЕ ЗАКРЫВАЕМ ОКНО — ПОЛЬЗОВАТЕЛЬ ЗАКРОЕТ САМ ★★★
-                            // closePromoModal();  // ← УДАЛЕНО
-                            
-                            renderCases();
-                            
-                            showNotification(`✅ Промокод активирован! Бесплатное открытие кейса "${caseData.name}"! 🎆`, 'good');
-                            
-                        }, 300);
-                    }
-                }, 300);
-            }, 4000);
-            
-            return;
-        }
-        
-        // ==========================================
-        // ОБЫЧНЫЙ ПРОМОКОД (НА БАЛАНС)
-        // ==========================================
+function showPromoResult(message, success = false) {
+    const result = document.getElementById('promoFeedback');
+    result.textContent = message;
+    result.classList.toggle('success', success);
+}
+closePromo.addEventListener('click', closePromoModal);
+promoModal.addEventListener('close', () => {
+    if (promoModal.open) return;
+    promoModal.classList.remove('active');
+    window.visualViewport?.removeEventListener('resize', fitPromoViewport);
+    window.visualViewport?.removeEventListener('scroll', fitPromoViewport);
+});
+promoModal.addEventListener('click', event => {
+    if (event.target !== promoModal) return;
+    const bounds = promoModal.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) closePromoModal();
+});
+promoModal.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    loadAllData();
+    if (!currentUser) return showPromoResult('Войди в аккаунт для активации.');
+    const code = promoCode.value.trim().toUpperCase();
+    if (!code) return showPromoResult('Введи промокод.');
+    const promo = Object.hasOwn(promoCodes, code) && promoCodes[code];
+    if (!promo) return showPromoResult('Такого промокода нет. Проверь написание.');
+    const deviceKey = 'device_promo_' + code;
+    const deviceUses = Number(localStorage.getItem(deviceKey)) || 0;
+    const uses = promoCodeUsage[code] || 0;
+    const username = currentUser.username;
+    const redeemed = usedPromoCodes[username] || [];
+    if (redeemed.includes(code)) return showPromoResult('Этот код уже активирован в твоём аккаунте.');
+    if (deviceUses >= 5 || (promo.maxUses != null && uses >= promo.maxUses))
+        return showPromoResult('Лимит активаций исчерпан.');
+    let message;
+    if (promo.type === 'case_discount') {
+        const discount = activeDiscounts[username];
+        if (discount && !discount.used) return showPromoResult('Сначала используй текущую скидку на кейс.');
+        const item = cases.find(c => c.id === promo.caseId);
+        if (!item) return showPromoResult('Кейс для этого кода недоступен.');
+        activeDiscounts[username] = { caseId: item.id, used: false, activatedAt: Date.now() };
+        message = 'Доступно бесплатное открытие кейса «' + item.name + '».';
+        renderCases();
+    } else {
         balance += promo.reward;
-        
-        const userIndex = users.findIndex(u => u.username === currentUser.username);
-        if (userIndex !== -1) {
-            users[userIndex].balance = balance;
-        }
-        
+        currentUser.balance = balance;
         updateBalanceUI(true);
-        
-        setTimeout(fireDoubleFirework, 100);
-        
-        const rewardAmount = promo.reward;
-        const promoCodeName = code;
-        
-        const oldContainer = document.getElementById('promoRewardContainer');
-        if (oldContainer) oldContainer.remove();
-        
-        const rewardContainer = document.createElement('div');
-        rewardContainer.id = 'promoRewardContainer';
-        rewardContainer.style.cssText = `
-            overflow: hidden;
-            max-height: 0;
-            opacity: 0;
-            margin: 0;
-            padding: 0;
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        `;
-        
-        const promoInput = document.querySelector('.promo-input');
-        if (promoInput) {
-            promoInput.parentNode.insertBefore(rewardContainer, promoInput.nextSibling);
-        }
-        
-        rewardContainer.innerHTML = `
-            <div style="
-                background: rgba(255, 221, 0, 0.05);
-                border: 1px solid rgba(255, 221, 0, 0.15);
-                border-radius: 10px;
-                padding: 6px 14px;
-                text-align: center;
-                transform: scale(0.95) translateY(-5px);
-                opacity: 0;
-                transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-                margin-top: 1px;
-                margin-bottom: 15px;
-            " id="promoRewardInner">
-                <div style="display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap;">
-                    <span style="color: #8a8aaa; font-size: 11px;">Промокод</span>
-                    <span style="color: #ffdd00; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">'${promoCodeName}'</span>
-                    <span style="color: #8a8aaa; font-size: 11px;">активирован!</span>
-                    <span style="color: #8a8aaa; font-size: 11px;">·</span>
-                    <span style="color: #8a8aaa; font-size: 11px;">Вы получили</span>
-                    <span style="
-                        color: #ffdd00; 
-                        font-size: 22px; 
-                        font-weight: 800;
-                        display: inline-block;
-                        animation: rewardPulse 1.2s ease-in-out infinite;
-                        text-shadow: 0 0 20px rgba(255, 221, 0, 0.25);
-                    " id="rewardAmountDisplay">
-                        +${rewardAmount} Ł
-                    </span>
-                </div>
-            </div>
-        `;
-        
-        requestAnimationFrame(() => {
-            rewardContainer.style.maxHeight = '70px';
-            rewardContainer.style.opacity = '1';
-            
-            const inner = document.getElementById('promoRewardInner');
-            if (inner) {
-                setTimeout(() => {
-                    inner.style.transform = 'scale(1) translateY(0)';
-                    inner.style.opacity = '1';
-                }, 30);
-            }
-        });
-        
-        promoCode.value = '';
-        
-        submitPromo.disabled = true;
-        submitPromo.style.opacity = '0.5';
-        
-        // ★★★ УБИРАЕМ АВТОМАТИЧЕСКОЕ ЗАКРЫТИЕ ★★★
-        setTimeout(() => {
-            const inner = document.getElementById('promoRewardInner');
-            if (inner) {
-                inner.style.transform = 'scale(0.95) translateY(-5px)';
-                inner.style.opacity = '0';
-            }
-            
-            setTimeout(() => {
-                if (rewardContainer) {
-                    rewardContainer.style.maxHeight = '0';
-                    rewardContainer.style.opacity = '0';
-                    
-                    setTimeout(() => {
-                        if (rewardContainer.parentNode) {
-                            rewardContainer.remove();
-                        }
-                        submitPromo.disabled = false;
-                        submitPromo.style.opacity = '1';
-                        
-                        // ★★★ НЕ ЗАКРЫВАЕМ ОКНО ★★★
-                        // closePromoModal();  // ← УДАЛЕНО
-                    }, 300);
-                }
-            }, 300);
-        }, 4000);
-        
-        promoCodeUsage[code] = (promoCodeUsage[code] || 0) + 1;
-        deviceUsage++;
-        localStorage.setItem(deviceKey, deviceUsage);
-        
-        if (!usedPromoCodes[currentUser.username]) {
-            usedPromoCodes[currentUser.username] = [];
-        }
-        usedPromoCodes[currentUser.username].push(code);
-        
-        saveAllData();
-        
-        showNotification(`✅ Промокод активирован! +${promo.reward} Ł!`, 'good');
-    });
-}
+        message = 'На баланс начислено ' + formatBalance(promo.reward) + ' Ł.';
+    }
+    usedPromoCodes[username] = [...redeemed, code];
+    promoCodeUsage[code] = uses + 1;
+    localStorage.setItem(deviceKey, deviceUses + 1);
+    saveAllData();
+    promoCode.value = '';
+    showPromoResult(message, true);
+});
 
         if (notificationsBtn) {
             notificationsBtn.addEventListener('click', function() {
@@ -6413,8 +5906,10 @@ const oldContainer = document.getElementById('promoRewardContainer');
                     openAuthModal();
                     return;
                 }
-                updateNotificationsList();
-                notificationsModal.classList.add('active');
+                afterNavigationPaint(() => {
+                    updateNotificationsList();
+                    notificationsModal.classList.add('active');
+                });
             });
         }
 
@@ -6437,8 +5932,10 @@ const oldContainer = document.getElementById('promoRewardContainer');
                     openAuthModal();
                     return;
                 }
-                inventoryModal.classList.add('active');
-                updateInventoryUI();
+                afterNavigationPaint(() => {
+                    inventoryModal.classList.add('active');
+                    updateInventoryUI();
+                });
             });
         }
 
@@ -6449,7 +5946,7 @@ const oldContainer = document.getElementById('promoRewardContainer');
         }
 
         // ========== ИНИЦИАЛИЗАЦИЯ ==========
-        preloadAllImages();
+
         updateBalanceUI();
         updateAuthUI();
         updateWithdrawHistory();
@@ -6470,7 +5967,7 @@ const oldContainer = document.getElementById('promoRewardContainer');
             if (e.key === 'maintenanceMode' || e.key === 'maintenanceMessage' || e.key === 'maintenanceStartTime') {
                 checkMaintenanceStatus();
             }
-            if (e.key === 'users' || e.key === 'currentUser') {
+            if (e.key === 'users' || e.key === 'currentUser' || e.key === 'withdrawRequests' || e.key === null) {
                 loadAllData();
             }
         });
@@ -6512,13 +6009,16 @@ function updateHiddenBalance() {
 }
 
 function handleHeaderScroll() {
-    const pageOpen = document.body.matches('.pg-on, .pg2-on');
-    const y = lockedScrollY ?? window.scrollY;
-    const compact = pageOpen || y >= mainHeader.offsetHeight;
-    headerHidden.classList.toggle('show', compact);
-    headerHidden.inert = !compact;
-    mainHeader.classList.toggle('offscreen', compact);
-    mainHeader.inert = compact;
+    const games = document.body.classList.contains('pg-on');
+    const compact = (lockedScrollY ?? window.scrollY) > 80 || document.body.classList.contains('pg2-on');
+    if (headerHidden.classList.contains('show') !== compact) {
+        headerHidden.classList.toggle('show', compact);
+        mainHeader.style.opacity = compact ? '0' : '1';
+        mainHeader.style.transform = compact ? 'translateY(-100%)' : 'translateY(0)';
+        mainHeader.style.pointerEvents = compact ? 'none' : 'auto';
+    }
+    headerHidden.inert = !(games || compact);
+    mainHeader.inert = games || compact;
 }
 window.addEventListener('scroll', handleHeaderScroll, { passive: true });
 window.addEventListener('pageshow', handleHeaderScroll);
@@ -6541,20 +6041,6 @@ updateHiddenBalance();
 };
 
 updateHiddenBalance();
-
-// 1. Закрытие по крестику
-document.getElementById('closePromo').addEventListener('click', function(e) {
-e.preventDefault();
-e.stopPropagation();
-closePromoModal();
-});
-
-// 2. Закрытие по клику на оверлей (уже есть, но дублируем для надежности)
-document.getElementById('promoOverlay').addEventListener('click', function(e) {
-if (e.target === this) {
-closePromoModal();
-}
-});
 
 // ========== КЛИК ПО БАЛАНСУ ==========
 function setupBalanceClick() {
@@ -7164,7 +6650,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
         if (!card) return;
         e.stopPropagation();
         if (!checkAuth()) return;
-        openCasePage(FREE_CASES.find(c => c.id === card.dataset.freeId));
+        afterNavigationPaint(() => openCasePage(FREE_CASES.find(c => c.id === card.dataset.freeId)));
     }, true);
 
     // ====== кнопка «Открыть» на странице бесплатного кейса ======
@@ -7257,14 +6743,6 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
         }
     };
 
-    // вкладки навигации: анимация выезжает со стороны, куда переходишь
-    const order = ['cases', 'free', 'games'];
-    const switch0 = window.switchTab;
-    window.switchTab = function (id) {
-        const dir = Math.sign(order.indexOf(id) - order.indexOf(lastActiveTab));
-        document.documentElement.style.setProperty('--tab-dx', dir * 28 + 'px');
-        switch0(id);
-    };
 })();
 
 
@@ -7372,15 +6850,8 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     gItem.setAttribute('aria-expanded', 'false');
     const stage = document.createElement('div');
     stage.className = 'mobile-picker-stage';
-    const loading = document.createElement('div');
-    loading.className = 'mobile-loading mobile-picker-loading';
-    loading.setAttribute('role', 'status');
-    loading.innerHTML = '<span class="lp-spin big" aria-hidden="true"></span><span>Загружаем мини-игры</span>';
-    loading.hidden = true;
-    stage.append(gGrid, loading);
+    stage.append(gGrid);
     sheet.append(stage);
-    let pickerReady = false;
-    let pickerTimer = 0;
     const ov = document.createElement('div');
     ov.className = 'gs-overlay';
     document.body.append(ov, sheet);
@@ -7390,25 +6861,11 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
         ov.classList.toggle('open', open);
         gItem.classList.toggle('sheet-on', open);
         gItem.setAttribute('aria-expanded', String(open));
-        clearTimeout(pickerTimer);
-        if (open && !pickerReady) {
-            loading.hidden = false;
-            stage.classList.add('loading');
-            pickerTimer = setTimeout(() => {
-                if (!sheet.classList.contains('open')) return;
-                stage.classList.remove('loading');
-                loading.hidden = true;
-                pickerReady = true;
-            }, 300);
-        } else {
-            loading.hidden = true;
-            stage.classList.remove('loading');
-        }
     }
     nav.addEventListener('click', e => {
         const it = e.target.closest('.nav-item');
         if (!it) return;
-        if (it === gItem) { e.stopPropagation(); setSheet(!sheet.classList.contains('open')); }
+        if (it === gItem) { e.stopPropagation(); afterNavigationPaint(() => setSheet(!sheet.classList.contains('open'))); }
         else setSheet(false);
     }, true);
     ov.addEventListener('click', () => setSheet(false));
@@ -7789,7 +7246,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
             if (!selected || !checkAuth()) return;
             closeOverlays();
             switchTab('cases');
-            openCasePage(selected);
+            afterNavigationPaint(() => openCasePage(selected));
             return;
         }
         const el = e.target.closest('.upg-tile');
@@ -7973,7 +7430,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
         if (!e.target.closest('[data-game="upgrade"]')) return;
         e.stopPropagation();
         document.querySelector('.gs-overlay').click();
-        openUpgrade();
+        afterNavigationPaint(openUpgrade);
     }, true);
     sheet.addEventListener('click', e => {
         const g = e.target.closest('.game-app-card');
@@ -8603,7 +8060,7 @@ if (!document.querySelector('meta[name="theme-color"]')) {
         if (g.dataset.game === 'stone') {
             e.stopPropagation();                                 // старая игра больше не открывается
             document.querySelector('.gs-overlay').click();       // закрыть панель
-            openStones();
+            afterNavigationPaint(openStones);
         } else page.classList.remove('open');                    // выбор другой игры закрывает эту
     }, true);
 
@@ -9100,7 +8557,7 @@ if (!document.querySelector('meta[name="theme-color"]')) {
         if (g.dataset.game === 'rocket') {
             e.stopPropagation();
             document.querySelector('.gs-overlay').click();       // закрыть панель
-            openRocket();
+            afterNavigationPaint(openRocket);
         } else page.classList.remove('open');
     }, true);
 
@@ -9451,7 +8908,7 @@ if (!document.querySelector('meta[name="theme-color"]')) {
         if (g.dataset.game === 'doubleup') {
             e.stopPropagation();
             document.querySelector('.gs-overlay').click();       // закрыть панель
-            openDbl();
+            afterNavigationPaint(openDbl);
         } else page.classList.remove('open');
     }, true);
 
@@ -9771,7 +9228,7 @@ const CRAFT_ICON = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         if (g.dataset.game === 'craft') {
             e.stopPropagation();
             document.querySelector('.gs-overlay').click();       // закрыть панель
-            openCraft();
+            afterNavigationPaint(openCraft);
         } else page.classList.remove('active');                  // выбор другой игры закрывает крафт
     }, true);
 
@@ -10062,7 +9519,7 @@ const CRAFT_ICON = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         if (g.dataset.game === 'mine') {
             e.stopPropagation();
             document.querySelector('.gs-overlay').click();       // закрыть панель
-            openMine();
+            afterNavigationPaint(openMine);
         } else page.classList.remove('open');
     }, true);
 
@@ -10091,33 +9548,6 @@ const CRAFT_ICON = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
 
     const SEL = '.cimg, .cr-img, .inventory-item-icon';
 
-    // иконка кейса, если картинка из разметки пропала (например, из-за сбоя сети)
-    function caseSrc(c) {
-        const card = c.closest('[data-case-id]');
-        if (card) { const d = cases.find(x => x.id === card.dataset.caseId); return d && d.icon; }
-        if (c.classList.contains('big') && currentCase) return currentCase.icon;
-        return '';
-    }
-
-    // проверяем всё, что ещё не «готово»: и во время загрузки, и после неё
-    function scan() {
-        document.querySelectorAll('.cimg:not(.ok), .cr-img:not(.ok), .inventory-item-icon:not(.ok)').forEach(c => {
-            const img = c.querySelector('img');
-            if (img) {
-                if (img.complete && img.naturalWidth > 0) c.classList.add('ok');
-            } else if (c.classList.contains('cimg')) {
-                const s = caseSrc(c);
-                if (s && /\.(png|jpe?g)$/i.test(s)) {
-                    const n = document.createElement('img');
-                    n.src = s;
-                    n.alt = '';
-                    n.onload = () => c.classList.add('ok');
-                    c.appendChild(n);
-                }
-            } else c.classList.add('ok');                      // картинки нет (эмодзи): заглушка не нужна
-        });
-    }
-
     // картинка загрузилась: сразу показываем её
     document.addEventListener('load', e => {
         const t = e.target;
@@ -10136,11 +9566,9 @@ const CRAFT_ICON = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         setTimeout(() => { if (t.isConnected) t.src = base + '?r=' + n; }, 800 * n);
     }, true);
 
-    let q = 0;
-    new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; scan(); }); })
-        .observe(document.body, { childList: true, subtree: true });
-    setInterval(scan, 700);
-    scan();
+    document.querySelectorAll('.cimg img, .cr-img img, .inventory-item-icon img').forEach(img => {
+        if (img.complete && img.naturalWidth) img.parentElement.classList.add('ok');
+    });
 })();
 
 
@@ -10457,14 +9885,6 @@ loadAllData = function() {
     page.insertAdjacentHTML('afterbegin', '<div class="lpg-snowfield">' + Array.from({ length: 34 }, (_, i) => `<i class="snow sf" style="left:${(i * 29 + 3) % 100}%;--s:${2 + (i * 7) % 4}px;--d:${9 + (i * 3) % 8}s;--w:${-((i * 2.3) % 12).toFixed(1)}s;--x:${((i % 7) - 3) * 12}px"></i>`).join('') + '</div>');
     const body = page.querySelector('#lpgBody');
     const content = page.querySelector('#lpgContent');
-    const passLoading = document.createElement('div');
-    passLoading.className = 'mobile-loading mobile-pass-loading';
-    passLoading.setAttribute('role', 'status');
-    passLoading.innerHTML = '<span class="lp-spin big" aria-hidden="true"></span><span>Загружаем награды</span>';
-    passLoading.hidden = true;
-    content.before(passLoading);
-
-
     // ячейка награды: содержимое зависит от состояния (можно забрать / получено / закрыто), кнопка всегда прижата к низу
     function cellInner(n, t, d, L) {
         const r = rewardOf(n, t), st = stOf(d, n, L, t);
@@ -10538,35 +9958,22 @@ loadAllData = function() {
         tr.style.height = (yN - y0) + 'px';
         fill.style.height = ((cur - y0) + (L < nodes.length ? pct / 100 * (nxt - cur) : 0)) + 'px';
     }
-    let passLoadTimer = 0;
     let passCloseTimer = 0;
     function openPage() {
-        if (!checkAuth() || (page.classList.contains('open') && !page.classList.contains('closing'))) return;
-        clearTimeout(passCloseTimer);
-        page.classList.remove('closing');
-        page.classList.add('open');
-
-        if (built && builtUser === currentUser.username) {
+        if (!checkAuth()) return;
+        afterNavigationPaint(() => {
+            clearTimeout(passCloseTimer);
+            page.classList.remove('closing');
+            page.classList.add('open');
+            if (!built || builtUser !== currentUser.username) body.scrollTop = 0;
             updatePage();
-            return;
-        }
-
-        body.scrollTop = 0;
-        content.hidden = true;
-        passLoading.hidden = false;
-        passLoadTimer = setTimeout(() => {
-            if (!page.classList.contains('open') || page.classList.contains('closing')) return;
-            if (!currentUser) { closePage(); return; }
-            updatePage();
-            content.hidden = false;
-            passLoading.hidden = true;
             layoutTrack();
-        }, 330);
+        });
     }
     function closePage() {
         if (!page.classList.contains('open') || page.classList.contains('closing')) return;
         page.classList.add('closing');                              // страница плавно уезжает вниз
-        clearTimeout(passLoadTimer);
+
         passCloseTimer = setTimeout(() => page.classList.remove('open', 'closing'), 430);
     }
     page.querySelector('.lpg-back').addEventListener('click', closePage);
@@ -10646,12 +10053,14 @@ loadAllData = function() {
         return h ? h.textContent : '';
     };
     const syncTitle = () => { if (hdrGame) { const t = titleOf(); if (hdrGame.textContent !== t) hdrGame.textContent = t; } };
-    new MutationObserver(syncTitle).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    const titleObserver = new MutationObserver(syncTitle);
+    document.querySelectorAll('.pg-page,.lp-page,.craft-page,.upg-page').forEach(el =>
+        titleObserver.observe(el, { attributes: true, attributeFilter: ['class'] }));
     [...document.querySelectorAll('.upg-page'), document.getElementById('craftPage')].filter(Boolean)
         .forEach(p => new MutationObserver(closePops).observe(p, { attributes: true, attributeFilter: ['class'] }));
 
     const passMenu = document.getElementById('passMenuBtn');
-    if (passMenu) passMenu.addEventListener('click', () => { closeProfilePanel(); setTimeout(openPage, 250); });
+    if (passMenu) passMenu.addEventListener('click', () => { closeProfilePanel(); openPage(); });
     setInterval(renderBtns, 1000);
     renderBtns();
     syncTitle();
