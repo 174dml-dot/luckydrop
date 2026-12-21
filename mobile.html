@@ -3530,9 +3530,13 @@ html { overflow-anchor: none; }
 }
 :where(button,[role=button],.nav-item,.game-app-card,.profile-tab,.pf-tile,.profile-menu-item):not(:disabled):active { scale: .97; }
 @media (prefers-reduced-motion:no-preference) {
-    :is(button,[role=button],.nav-item,.game-app-card,.profile-tab,.pf-tile,.profile-menu-item):not(:disabled):is(:hover,:focus-visible,:active) {
+    :where(button,[role=button],.nav-item,.game-app-card,.profile-tab,.pf-tile,.profile-menu-item):not(:disabled) {
         transition: translate .16s, filter .16s, scale .12s, background-color .16s, transform .16s;
     }
+}
+:where(button,[role=button],.nav-item,.game-app-card,.profile-tab,.pf-tile,.profile-menu-item):focus-visible {
+    outline: 2px solid #9ae9ff;
+    outline-offset: 2px;
 }
 @media (prefers-reduced-motion:reduce) {
     .coupon-dialog[open], #navigationCover .lp-spin { animation: none; }
@@ -3682,7 +3686,7 @@ html { overflow-anchor: none; }
                 <dl>
                     <div><dt>Выведено</dt><dd id="statPaid">0 Ł</dd></div>
                     <div><dt>Пользователи</dt><dd id="statUsers">0</dd></div>
-                    <div><dt>Выводы завершены</dt><dd id="statDone">0</dd></div>
+                    <div><dt>Завершённые выводы</dt><dd id="statDone">0</dd></div>
                     <div><dt>Заявки в ожидании</dt><dd id="statPending">0</dd></div>
                 </dl>
             </section>
