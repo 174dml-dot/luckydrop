@@ -650,7 +650,8 @@ text-align: center;
             top: 0;
             right: -100%;
             width: min(85%, 400px);
-            height: 100vh;
+            height: 100%;
+            height: 100dvh;
             background: #1a102a;
             border-left: 3px solid #00d4ff;
             z-index: 250;
@@ -1496,129 +1497,6 @@ text-align: center;
             100% { transform: scale(1); }
         }
       
-/* ========== БОЛЬШАЯ КНОПКА ПРОМОКОДА ========== */
-.promo-big-btn {
-background: linear-gradient(135deg, #1a0b26, #0a0e1a);
-border: 2px solid #ffdd00;
-border-radius: 16px;
-padding: 16px 20px;
-margin-bottom: 16px;
-cursor: pointer;
-transition: all 0.3s ease;
-position: relative;
-overflow: hidden;
-}
-
-.promo-big-btn::before {
-content: '';
-position: absolute;
-bottom: 0;
-left: 0;
-right: 0;
-height: 100%;
-border-radius: 16px;
-overflow: hidden;
-background:
-radial-gradient(ellipse at 50% 100%, rgba(255, 0, 127, 0.4) 0%, transparent 70%),
-radial-gradient(ellipse at 50% 100%, rgba(255, 0, 200, 0.3) 0%, transparent 50%);
-animation: breatheBottom 3s ease-in-out infinite;
-}
-
-@keyframes breatheBottom {
-0%, 100% {
-opacity: 0.1;
-transform: scaleY(0.3);
-transform-origin: bottom;
-}
-50% {
-opacity: 0.9;
-transform: scaleY(1);
-transform-origin: bottom;
-}
-}
-
-.promo-big-btn:hover {
-border-color: #ff007f;
-transform: scale(1.02);
-box-shadow: 0 0 30px rgba(255, 221, 0, 0.15);
-}
-
-.promo-big-btn:active {
-transform: scale(0.98);
-}
-
-.promo-big-content {
-display: flex;
-align-items: center;
-gap: 16px;
-position: relative;
-z-index: 1;
-}
-
-.promo-big-icon {
-font-size: 32px;
-color: #ffdd00;
-flex-shrink: 0;
-animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-0%, 100% { transform: scale(1) rotate(0deg); }
-50% { transform: scale(1.1) rotate(-5deg); }
-}
-
-.promo-big-text {
-flex: 1;
-display: flex;
-flex-direction: column;
-gap: 2px;
-}
-
-.promo-big-title {
-font-size: 18px;
-font-weight: 700;
-color: #ffdd00;
-line-height: 1.2;
-}
-
-.promo-big-sub {
-font-size: 13px;
-color: #8a8aaa;
-}
-
-.promo-big-arrow {
-font-size: 20px;
-color: #ffdd00;
-flex-shrink: 0;
-transition: transform 0.3s ease;
-}
-
-.promo-big-btn:hover .promo-big-arrow {
-transform: translateX(6px);
-}
-
-/* Адаптив */
-@media (max-width: 480px) {
-.promo-big-btn {
-padding: 14px 16px;
-}
-
-.promo-big-icon {
-font-size: 24px;
-}
-
-.promo-big-title {
-font-size: 15px;
-}
-
-.promo-big-sub {
-font-size: 11px;
-}
-
-.promo-big-arrow {
-font-size: 16px;
-}
-}
 /* ========== АНИМАЦИЯ ДЛЯ СТРАНИЦЫ КЕЙСА ========== */
 
 /* Анимация появления страницы кейса */
@@ -1701,7 +1579,7 @@ top: 0;
 left: 0;
 right: 0;
 z-index: 99;
-background: transparent !important;
+background: linear-gradient(180deg, #0a0e1afb 54%, #0a0e1acc 85%, transparent) !important;
 backdrop-filter: none !important;
 -webkit-backdrop-filter: none !important;
 border-bottom: none !important;
@@ -1713,17 +1591,13 @@ justify-content: space-between;
 align-items: center;
 pointer-events: none;
 min-height: 62px;
-transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
-opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+transition: transform .22s ease-out, opacity .16s ease-out;
 }
-
-
-.header-hidden.show {
-transform: translateY(0);
-opacity: 1;
-pointer-events: auto;
-transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
-opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+.header-hidden.show { transform: none; opacity: 1; pointer-events: auto; }
+.header { transition: opacity .16s ease-out, transform .22s ease-out; }
+.header.offscreen { opacity: 0; pointer-events: none; transform: translateY(-105%); }
+@media (prefers-reduced-motion: reduce) {
+    .header, .header-hidden { transition: none !important; }
 }
 
 /* Остальные стили без изменений */
@@ -1896,17 +1770,6 @@ pointer-events: none !important;
 .promo-overlay.closing {
 opacity: 0;
 transition: opacity 0.4s ease-out;
-}
-
-/* ========== БЛОКИРОВКА СКРОЛЛА ========== */
-body.no-scroll {
-overflow: hidden;
-position: fixed;
-width: 100%;
-height: 100%;
-top: 0;
-left: 0;
-touch-action: none;
 }
 
 .promo-modal.active {
@@ -2462,7 +2325,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* ===== v18 ===== */
 /* убираем фон-вспышку при нажатии на кнопки (в том числе на кнопку промокода) */
 html,body{-webkit-tap-highlight-color:transparent}
-.promo-big-btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 /* свечение кнопок без анимации box-shadow: она давала тёмный прямоугольник в углу на iOS */
 .open-btn,.cr-sell,.upg-go{position:relative;isolation:isolate;box-shadow:0 4px 0 #1a0a1a,0 0 14px rgba(0,212,255,.5);animation:none!important}
@@ -2533,7 +2395,6 @@ body{background:transparent}
 
 /* ===== v22 ===== */
 /* мини-игры начинаются под шапкой: отступ сверху у страницы, пока шапка скрыта */
-body.pg-on{padding-top:var(--hdr-h,64px)}
 
 /* ===== Лесенка ===== */
 .stp-ladder{position:relative;max-width:600px;margin:14px auto 12px;padding:14px 10px 12px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(0,212,255,.28);box-shadow:inset 0 0 24px rgba(0,212,255,.08),0 0 20px rgba(0,212,255,.12)}
@@ -2584,8 +2445,6 @@ body.pg-on{padding-top:var(--hdr-h,64px)}
 
 /* ===== v24 ===== */
 /* в мини-играх показывается скрытая (компактная) шапка, основная убирается */
-body.pg-on .header{display:none!important}
-body.pg-on .header-hidden{display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;z-index:99;background:linear-gradient(180deg,rgba(10,14,26,.94),rgba(10,14,26,0))!important}
 .upg-page{top:0;padding-top:calc(var(--hdr-h,64px) + 6px)}
 .craft-page{top:0;height:100%;padding-top:calc(var(--hdr-h,64px) + 6px)}
 
@@ -3273,10 +3132,14 @@ body.guest .balance-widget{display:none!important}
 /* ===== Правки: низ страницы кейса, блокировка прокрутки, переключатель игр ===== */
 #casePageScroll{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 body.lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
-.profile-panel{z-index:480!important;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))!important}
+.profile-panel {
+    z-index: 480 !important;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+}
+.profile-panel > * { flex-shrink: 0; }
 .profile-overlay{z-index:479!important}
 .game-tabs{position:relative;display:flex;gap:2px;padding:4px;margin:0 0 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1.5px solid rgba(0,212,255,.35);width:100%;max-width:none;flex:1 1 100%;box-sizing:border-box}
-.game-tabs .gt-pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 14px) / 4);border-radius:999px;background:linear-gradient(135deg,rgba(0,212,255,.35),rgba(255,0,127,.3));box-shadow:inset 0 0 0 1.5px rgba(127,232,255,.7);transform:translateX(calc(var(--i,0) * (100% + 2px)));transition:transform .4s cubic-bezier(.34,1.3,.5,1)}
 .game-tabs button{position:relative;z-index:1;flex:1;padding:9px 0;border:none;background:none;color:#9a9ad0;font-size:14px;font-weight:800;letter-spacing:.03em;cursor:pointer;transition:color .25s}
 .game-tabs button.on{color:#fff}
 /* сложность и риск окрашиваются только у выбранного пункта */
@@ -3342,7 +3205,7 @@ body.lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 
 
 /* ===== Новый вид шапки, шапки кейса и навигации, гирлянда ===== */
-body.pg-on .header-hidden{z-index:320!important}
+body.pg-on .header-hidden, body.pg2-on .header-hidden{z-index:320!important}
 .header{border-bottom:none!important;border-radius:0 0 26px 26px!important;background:linear-gradient(180deg,rgba(20,24,56,.97),rgba(9,11,28,.97))!important;box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.07)!important}
 .header::after,.case-page-header::after{content:'';position:absolute;left:22px;right:22px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#00d4ff 28%,#ff007f 72%,transparent);opacity:.95;pointer-events:none}
 .case-page-header{border-bottom:none!important;border-radius:0 0 26px 26px!important;background:linear-gradient(180deg,rgba(20,24,56,.97),rgba(9,11,28,.97))!important;box-shadow:0 10px 28px rgba(0,0,0,.5)!important}
@@ -3405,9 +3268,6 @@ body.pg-on .header-hidden{z-index:320!important}
 .promo-input:focus{border-color:#00d4ff!important;box-shadow:0 0 0 3px rgba(0,212,255,.15)}
 .promo-submit{display:block!important;width:100%!important;margin:12px 0 0!important;padding:13px!important;border:none!important;border-radius:16px!important;font-size:15px!important;font-weight:800!important;color:#fff!important;background:linear-gradient(135deg,#00d4ff,#ff007f)!important;box-shadow:0 4px 0 #1a0a1a!important;animation:none!important}
 .promo-overlay.active{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-.promo-big-btn{border:1px solid rgba(255,207,74,.45)!important;border-radius:20px!important;background:linear-gradient(135deg,rgba(46,34,8,.78),rgba(14,16,38,.94))!important;box-shadow:0 8px 22px rgba(0,0,0,.35)!important}
-.promo-big-icon{width:46px;height:46px;border-radius:15px;display:flex!important;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffdd00,#ff8a00)!important;color:#1a1200!important;box-shadow:0 0 16px rgba(255,170,0,.35)}
-.promo-big-title{letter-spacing:.02em}
 
 /* крышка кейса со скруглёнными углами */
 .cl-top{border-radius:12px}
@@ -3417,7 +3277,6 @@ body.pg-on .header-hidden{z-index:320!important}
 
 
 /* ===== Правки: компактная шапка на страницах, промокод, оформление ===== */
-body.pg2-on .header-hidden{z-index:320!important}
 .promo-modal{width:88%!important;max-width:400px!important;padding:20px 18px 18px!important;border-radius:26px!important}
 .promo-modal .md-head{margin-bottom:14px;gap:12px;padding-right:36px}
 .promo-modal .md-ic{flex:0 0 46px;height:46px;border-radius:15px;font-size:20px}
@@ -3441,7 +3300,7 @@ body.pg2-on .header-hidden{z-index:320!important}
 
 
 /* ===== компактная шапка на страницах: такая же, как в мини-играх (плавное затухание вниз) ===== */
-body.pg2-on .header-hidden{background:linear-gradient(180deg,rgba(10,14,26,.94),rgba(10,14,26,0))!important}
+
 
 
 /* ===== Правки: квадратные награды пасса, оформление, плашки, окно промокода ===== */
@@ -3573,12 +3432,12 @@ body.pg2-on .header-hidden{background:linear-gradient(180deg,rgba(10,14,26,.94),
     </style>
 <style id="mobile-revision">
 :root {
-    --mobile-panel: #141833;
     --mobile-border: #8ea5ff35;
     --mobile-text: #f1f2ff;
     --mobile-muted: #aeb6d9;
 }
 html, body { overflow-x: clip; }
+html { overflow-anchor: none; }
 .header { border-radius: 0 0 22px 0 !important; }
 .content { width: 100%; max-width: 680px; padding: 22px 14px calc(106px + env(safe-area-inset-bottom, 0px)); }
 #casesTab > .section-title, #freeTab > .section-title {
@@ -3617,37 +3476,41 @@ html, body { overflow-x: clip; }
     box-shadow: inset 0 0 0 1px #00d4ff75;
 }
 .mobile-theme-tabs button:active { background: #ffffff18; color: white; }
-.mobile-home-feature { display: grid; gap: 8px; margin-bottom: 20px; }
+.mobile-home-feature { display: grid; gap: 10px; margin-bottom: 12px; }
 .mobile-home-feature .lp-banner { margin: 0; border-radius: 17px; }
 #promoBigBtn {
-    appearance: none;
-    width: 100%;
-    min-height: 58px;
-    padding: 8px 10px !important;
-    margin: 0;
-    text-align: left;
-    border: 1px solid #ffcf4a54 !important;
-    border-radius: 15px !important;
-    background: linear-gradient(110deg, #30253b, #1a1b37 70%) !important;
-    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 8px 10px 8px 14px;
+    color: #f1f2ff;
+    background: linear-gradient(110deg, #34254a, #1a203a 66%);
+    border: 1px solid #b98aea50;
+    border-radius: 15px;
+    line-height: 1.2;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color .16s, transform .16s;
 }
-#promoBigBtn::before, #promoBigBtn::after { content: none; }
-#promoBigBtn:hover { transform: none; }
-#promoBigBtn:active { transform: scale(.985); background: #302343 !important; }
-#promoBigBtn .promo-big-content { gap: 10px; }
-#promoBigBtn .promo-big-icon {
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    animation: none;
-    box-shadow: none !important;
+.promo-mark { color: #ebafff; font: italic 800 24px/1 system-ui, sans-serif; }
+.promo-action {
+    display: inline-flex;
+    gap: 9px;
+    align-items: center;
+    margin-left: auto;
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: #b29aff21;
+    color: #e2d5ff;
+    font-size: 13px;
 }
-#promoBigBtn .promo-big-icon svg { width: 23px; height: 23px; }
-#promoBigBtn .promo-big-text { flex: 1 1 auto; min-width: 0; }
-#promoBigBtn .promo-big-title { font-size: 14px; letter-spacing: 0; color: #ffe694; }
-#promoBigBtn .promo-big-sub { display: block; margin-top: 2px; color: var(--mobile-muted); font-size: 11px; }
-#promoBigBtn .promo-big-arrow { flex: none; color: #ffe694; font-size: 24px; line-height: 1; padding-inline: 6px; }
+.promo-action span { font-size: 18px; line-height: 1; }
+@media (hover:hover) { #promoBigBtn:hover { border-color: #daafff; } }
+#promoBigBtn:active { transform: scale(.985); border-color: #daafff; }
 
 #casesTab .category-section { margin-bottom: 18px; }
 #casesTab .category-title {
@@ -3676,20 +3539,25 @@ html, body { overflow-x: clip; }
     box-shadow: 0 6px 14px #06081445;
 }
 :is(#casesTab, #freeTab) .case-item:active { transform: scale(.97); border-color: #00d4ff; }
+[data-case-id="beginner"] { --case-glow: 88, 236, 215; }
+[data-case-id="cheap"] { --case-glow: 146, 219, 89; }
+[data-case-id="fire"] { --case-glow: 255, 95, 47; }
+[data-case-id="land"] { --case-glow: 244, 179, 83; }
+[data-case-id="lightning"] { --case-glow: 170, 104, 255; }
+[data-case-id="water"] { --case-glow: 46, 151, 255; }
+[data-case-id="air"] { --case-glow: 179, 219, 255; }
+[data-case-id="rainbow"] { --case-glow: 255, 97, 183; }
+[data-free-id="free_telegram"] { --case-glow: 47, 210, 255; }
+[data-free-id="free_vk"] { --case-glow: 104, 129, 255; }
 :is(#casesTab, #freeTab) .case-image {
+    position: relative;
     width: 100%;
-    aspect-ratio: 1.5;
-    margin: 0 0 5px;
+    aspect-ratio: 1 / 1.04;
+    margin: 0 0 7px;
     border-radius: 10px;
-    background: radial-gradient(ellipse at 50% 65%, #00d4ff16, transparent 70%);
+    background: radial-gradient(ellipse 56% 19% at 50% 83%, rgba(var(--case-glow), .54), rgba(var(--case-glow), .19) 48%, transparent 100%);
 }
 :is(#casesTab, #freeTab, .upg-case-art) .cimg img { object-fit: contain; }
-:is(#casesTab, #freeTab, .upg-case-art) .cimg-ph svg {
-    width: 90%;
-    height: 94%;
-    filter: none;
-    animation: none;
-}
 :is(#casesTab, #freeTab) .case-name { color: var(--mobile-text); font-size: 14px; line-height: 1.2; margin: 0 0 6px; }
 :is(#casesTab, #freeTab) .case-price {
     display: flex;
@@ -3720,29 +3588,15 @@ html, body { overflow-x: clip; }
     font-weight: 750;
     font-size: 13px;
 }
-.mobile-picker-title { font-size: 16px; margin: 0 0 14px; }
-.mobile-picker-stage { display: grid; }
 .mobile-picker-stage > * { grid-area: 1 / 1; }
 .mobile-picker-stage.loading .games-grid-modern { visibility: hidden; pointer-events: none; }
-.games-sheet {
-    padding: 14px 12px;
-    width: min(400px, calc(100% - 20px));
-    max-height: calc(100dvh - var(--nav-h, 62px) - 34px);
+.mobile-picker-stage {
+    display: grid;
+    max-height: calc(100dvh - var(--nav-h, 62px) - env(safe-area-inset-bottom, 0px) - 62px);
     overflow-y: auto;
     overscroll-behavior: contain;
 }
-.games-sheet::after { display: none; }
-.games-sheet .games-grid-modern { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-.games-sheet .game-app-card {
-    min-width: 0;
-    padding: 8px 3px;
-    border: 1px solid var(--mobile-border);
-    border-radius: 12px;
-    background: var(--mobile-panel);
-}
-.games-sheet .game-app-card:hover { background: #1c2347; }
-.games-sheet .game-icon { width: 52px; height: 52px; border-radius: 14px; }
-.games-sheet .game-name { line-height: 1.2; font-size: 11px; white-space: normal; overflow-wrap: anywhere; }
+.gs-overlay { touch-action: none; }
 .mobile-pass-loading { min-height: min(260px, 48vh); }
 .lpg-head, .lpg-row { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 8px; }
 .lpg-cell {
@@ -3833,7 +3687,6 @@ html, body { overflow-x: clip; }
 #casesTab .category-title { -webkit-text-fill-color: currentColor; }
 #casesTab .case-price span:last-child { -webkit-text-fill-color: #a4f3ff; color: #a4f3ff !important; }
 .lp-ic .cimg { position: absolute; inset: 0; }
-.lp-ic .cimg-ph svg { width: 88%; height: 88%; filter: none; animation: none; }
 .lp-ic > img + .lp-icon-mark { display: none; }
 .lp-icon-mark { font-size: 17px; font-weight: 800; }
 .lpg-top, #lpgContent { width: 100%; max-width: 660px; margin-inline: auto; }
@@ -3948,23 +3801,16 @@ html, body { overflow-x: clip; }
 
     <!-- ========== ОСНОВНОЙ КОНТЕНТ ========== -->
     <div class="content">
-    <!-- ========== БОЛЬШАЯ КНОПКА ПРОМОКОДА ========== -->
-
-<button class="promo-big-btn" id="promoBigBtn" type="button">
-    <span class="promo-big-content">
-        <span class="promo-big-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Z"/><path d="M13 8.5v1m0 2v1m0 2v1"/>
-            </svg>
-        </span>
-        <span class="promo-big-text"><span class="promo-big-title">Промокод</span><span class="promo-big-sub">Ввести код для бонуса</span></span>
-        <span class="promo-big-arrow" aria-hidden="true">›</span>
-    </span>
-</button>
-
         <div class="tab-content active" id="casesTab">
             <div class="section-title">
                 <h1>Кейсы</h1>
+            </div>
+            <div class="mobile-home-feature">
+                <button id="promoBigBtn" type="button">
+                    <span class="promo-mark" aria-hidden="true">%</span>
+                    <span>Промокод</span>
+                    <span class="promo-action">Ввести <span aria-hidden="true">›</span></span>
+                </button>
             </div>
             
             <!-- Базовые кейсы -->
@@ -4588,6 +4434,7 @@ function fireDoubleFirework() {
         let notifications = (() => { try { return JSON.parse(localStorage.getItem('notifications')) || []; } catch (e) { return []; } })();
         const escHtml = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         let lastActiveTab = 'cases';
+        let lockedScrollY = null;
         let isSpinning = false;
         let spinningInterval = null;
         let currentCase = null;
@@ -5080,7 +4927,13 @@ items: rainbowItems
         }
 
         function switchTab(tabId) {
-            if (lastActiveTab !== tabId) window.scrollTo(0, 0);
+            if (lastActiveTab !== tabId) {
+                if (lockedScrollY === null) window.scrollTo(0, 0);
+                else {
+                    lockedScrollY = 0;
+                    document.body.style.top = '0px';
+                }
+            }
             localStorage.setItem('lastActiveTab', tabId);
             lastActiveTab = tabId;
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -6203,8 +6056,6 @@ overlay.classList.remove('closing');
 overlay.classList.add('active');
 modal.classList.add('active');
 
-// БЛОКИРУЕМ СКРОЛЛ
-document.body.classList.add('no-scroll');
 }
 
 function closePromoModal() {
@@ -6224,8 +6075,6 @@ setTimeout(() => {
 modal.classList.remove('active', 'closing');
 overlay.classList.remove('active', 'closing');
 
-// Разблокируем скролл
-document.body.classList.remove('no-scroll');
 
 // Очищаем поле ввода
 const promoCodeInput = document.getElementById('promoCode');
@@ -6648,28 +6497,7 @@ const oldContainer = document.getElementById('promoRewardContainer');
         });
 
         console.log('✅ Lucky Drop полностью загружен!');
-    // ========== БОЛЬШАЯ КНОПКА ПРОМОКОДА ==========
-// ========== БОЛЬШАЯ КНОПКА ПРОМОКОДА (ИСПРАВЛЕННАЯ) ==========
-const promoBigBtn = document.getElementById('promoBigBtn');
-if (promoBigBtn) {
-// Удаляем старые обработчики, если они есть
-const newPromoBtn = promoBigBtn.cloneNode(true);
-promoBigBtn.parentNode.replaceChild(newPromoBtn, promoBigBtn);
-
-newPromoBtn.addEventListener('click', function(e) {
-e.preventDefault();
-e.stopPropagation();
-
-if (!currentUser) {
-showNotification('❌ Сначала войди в аккаунт!', 'bad');
-openAuthModal();
-return;
-}
-
-// ✅ ВАЖНО: Используем правильную функцию openPromoModal()
-openPromoModal();
-});
-}
+    document.getElementById('promoBigBtn').addEventListener('click', openPromoModal);
 
 // ========== УМНАЯ ШАПКА ==========
 
@@ -6677,52 +6505,25 @@ const headerHidden = document.getElementById('headerHidden');
 const hiddenBalance = document.getElementById('hiddenBalance');
 const hiddenProfileBtn = document.getElementById('hiddenProfileBtn');
 
-let isHeaderHidden = false;
-let lastScrollY = 0;
+const mainHeader = document.querySelector('.header');
 
 function updateHiddenBalance() {
-if (hiddenBalance) {
-hiddenBalance.textContent = formatBalance(balance);
-}
+    hiddenBalance.textContent = formatBalance(balance);
 }
 
 function handleHeaderScroll() {
-// положение страницы: пока прокрутка заморожена окном, берём сохранённое положение
-const currentScrollY = (window.__locked ? window.__lockY : window.scrollY) || 0;
-const scrollThreshold = 80;
-lastScrollY = currentScrollY;
-
-// компактная шапка нужна при прокрутке и на страницах пасса и профиля: она плавно выезжает сверху,
-// а основная шапка остаётся нарисованной под ней и сразу видна, когда компактная уезжает обратно
-const want = currentScrollY > scrollThreshold || document.body.classList.contains('pg2-on');
-const mainHeader = document.querySelector('.header');
-
-if (want && !isHeaderHidden) {
-isHeaderHidden = true;
-headerHidden.classList.add('show');
-mainHeader.style.opacity = '0';
-mainHeader.style.transform = 'translateY(-100%)';
-mainHeader.style.pointerEvents = 'none';
-updateHiddenBalance();
-} else if (!want && isHeaderHidden) {
-isHeaderHidden = false;
-headerHidden.classList.remove('show');
-mainHeader.style.opacity = '1';
-mainHeader.style.transform = 'translateY(0)';
-mainHeader.style.pointerEvents = 'auto';
+    const pageOpen = document.body.matches('.pg-on, .pg2-on');
+    const y = lockedScrollY ?? window.scrollY;
+    const compact = pageOpen || y >= mainHeader.offsetHeight;
+    headerHidden.classList.toggle('show', compact);
+    headerHidden.inert = !compact;
+    mainHeader.classList.toggle('offscreen', compact);
+    mainHeader.inert = compact;
 }
-}
-
-let scrollTimeout = false;
-window.addEventListener('scroll', function() {
-if (!scrollTimeout) {
-window.requestAnimationFrame(() => {
+window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+window.addEventListener('pageshow', handleHeaderScroll);
+window.addEventListener('resize', handleHeaderScroll);
 handleHeaderScroll();
-scrollTimeout = false;
-});
-scrollTimeout = true;
-}
-});
 
 if (hiddenProfileBtn) {
 hiddenProfileBtn.addEventListener('click', function(e) {
@@ -6739,12 +6540,7 @@ originalUpdateBalanceUI(animate);
 updateHiddenBalance();
 };
 
-function initHiddenHeader() {
-if (hiddenBalance) {
-hiddenBalance.textContent = formatBalance(balance);
-}
-}
-initHiddenHeader();
+updateHiddenBalance();
 
 // 1. Закрытие по крестику
 document.getElementById('closePromo').addEventListener('click', function(e) {
@@ -6852,20 +6648,10 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
         </div>`;
     }
 
-    const CASE_COLORS = {
-        beginner: ['#76e6ff', '#315288'], cheap: ['#7bdad1', '#24645b'],
-        fire: ['#ff965e', '#8b3425'], land: ['#dcc28c', '#7e6344'],
-        water: ['#6dc9ff', '#28518a'], air: ['#c4ccff', '#606ea6'],
-        lightning: ['#d0a1ff', '#663aa0'], rainbow: ['#ff9dcc', '#91567e'],
-        free_telegram: ['#7fe8ff', '#28518a'], free_vk: ['#91a5ff', '#383f81']
-    };
     function caseImgHTML(c, size) {
-        const colors = CASE_COLORS[c.id] || CASE_COLORS.beginner;
-        const art = `<svg viewBox="0 0 280 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="140" cy="182" rx="87" ry="10" fill="#000" opacity=".18"/><circle cx="140" cy="95" r="76" fill="${colors[0]}" opacity=".05"/><path d="m53 107 81-32 94 35-86 37Z" fill="${colors[0]}"/><path d="m53 107 89 40v46l-89-40Z" fill="${colors[1]}"/><path d="m142 147 86-37v46l-86 37Z" fill="${colors[0]}" opacity=".7"/><path d="m57 97-8-55 81-29 9 53Z" fill="${colors[1]}" stroke="${colors[0]}" stroke-width="2"/><path d="m68 80-4-28 58-21 4 29Z" fill="#131c26"/><path d="m109 103 23-36 10 23 26-5-27 37-11-25Z" fill="${colors[0]}"/><path d="m122 138 20 9 20-9v16l-20 9-20-9Z" fill="#101923"/><path d="m70 132 22 10v12l-22-10Z" fill="#101923" opacity=".6"/><path d="m192 139 22-9v13l-22 10Z" fill="#101923" opacity=".6"/><path d="m226 61 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="${colors[0]}"/></svg>`;
-
         const isImg = c.icon && /\.(png|jpe?g)$/i.test(c.icon);
         const st = size ? `width:${size}px;height:${size}px;margin:0 auto 15px` : '';
-        return `<div class="cimg${size ? ' big' : ''}" style="${st}"><span class="cimg-ph">${size ? CASE_SVG : art}</span>${
+        return `<div class="cimg${size ? ' big' : ''}" style="${st}"><span class="cimg-ph">${CASE_SVG}</span>${
             isImg ? `<img src="${c.icon}" alt="${c.name}" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''
         }</div>`;
     }
@@ -6956,7 +6742,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
             ? `<span style="text-decoration:line-through;color:#888;font-size:13px;font-weight:500">${orig} ${GL}</span><span style="color:#ff3300;margin-left:5px;font-weight:700;font-size:16px">${price} ${GL}</span>`
             : `<span style="font-weight:700">${c.price} ${GL}</span>`;
 
-        return `<div class="case-item" role="button" tabindex="0" aria-label="Кейс ${c.name}" data-case-id="${c.id}">${badge}<div class="case-image" style="position:relative">${caseImgHTML(c)}</div><div class="case-name">${c.name}</div><div class="case-price">${priceHTML}</div></div>`;
+        return `<div class="case-item" role="button" tabindex="0" aria-label="Кейс ${c.name}" data-case-id="${c.id}">${badge}<div class="case-image">${caseImgHTML(c)}</div><div class="case-name">${c.name}</div><div class="case-price">${priceHTML}</div></div>`;
     };
 
     // ---------- страница кейса ----------
@@ -7268,7 +7054,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 
 
 (function () {
-    const title = document.querySelector('#casesTab .section-title');
+    const feature = document.querySelector('.mobile-home-feature');
     const themes = [
         { id: 'so2', name: 'Standoff 2', art: '<circle cx="16" cy="16" r="9"/><path d="M16 3v8m0 10v8M3 16h8m10 0h8"/>' },
         { id: 'cs', name: 'Counter-Strike 2', art: '<path d="M5 21 18 8l5 2 4 4-12 12H6z"/><path d="m10 20 9-9m-4 12 6-6"/>' },
@@ -7294,7 +7080,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
         });
         tabs.appendChild(button);
     });
-    title.after(tabs);
+    feature.after(tabs);
 })();
 
 
@@ -7366,7 +7152,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     grid.className = 'cases-grid';
     grid.innerHTML = FREE_CASES.map(c => `
         <div class="case-item" role="button" tabindex="0" aria-label="Кейс ${c.name}" data-free-id="${c.id}">
-            <div class="case-image" style="position:relative">${caseThumbnail(c)}</div>
+            <div class="case-image">${caseThumbnail(c)}</div>
             <div class="case-name">${c.name}</div>
             <div class="case-price fc-price" data-fc="${c.id}">Бесплатно</div>
         </div>`).join('');
@@ -7584,9 +7370,6 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     sheet.id = 'mobileGames';
     gItem.setAttribute('aria-controls', sheet.id);
     gItem.setAttribute('aria-expanded', 'false');
-    const pickerTitle = document.createElement('h2');
-    pickerTitle.className = 'mobile-picker-title';
-    pickerTitle.textContent = 'Мини-игры';
     const stage = document.createElement('div');
     stage.className = 'mobile-picker-stage';
     const loading = document.createElement('div');
@@ -7595,7 +7378,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     loading.innerHTML = '<span class="lp-spin big" aria-hidden="true"></span><span>Загружаем мини-игры</span>';
     loading.hidden = true;
     stage.append(gGrid, loading);
-    sheet.append(pickerTitle, stage);
+    sheet.append(stage);
     let pickerReady = false;
     let pickerTimer = 0;
     const ov = document.createElement('div');
@@ -7693,7 +7476,10 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 
     const setNavH = () => document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
     setNavH();
-    window.addEventListener('resize', setNavH);
+    window.addEventListener('resize', () => {
+        setNavH();
+        if (sheet.classList.contains('open')) place();
+    });
 
     function place() {
         const w = sheet.offsetWidth, vw = window.innerWidth;
@@ -7734,23 +7520,6 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     });
 })();
 
-
-(function () {
-    // панель мини-игр закрывается при малейшем скролле заднего плана
-    const sheet = document.querySelector('.games-sheet');
-    const ov = document.querySelector('.gs-overlay');
-    let openedAt = 0;
-
-    new MutationObserver(() => { if (sheet.classList.contains('open')) openedAt = Date.now(); })
-        .observe(sheet, { attributes: true, attributeFilter: ['class'] });
-
-    const closeOnScroll = () => {
-        // 200 мс после открытия не считаем, чтобы инерция прошлого скролла не закрыла панель сразу
-        if (sheet.classList.contains('open') && Date.now() - openedAt > 200) ov.click();
-    };
-    window.addEventListener('scroll', closeOnScroll, { passive: true });
-    ov.addEventListener('touchmove', closeOnScroll, { passive: true });
-})();
 
 (function () {
     const MAX_IN = 5;                 // сколько предметов можно вложить
@@ -10637,7 +10406,6 @@ loadAllData = function() {
     document.addEventListener('click', e => { if (e.target.closest('.lpp-open')) { closePops(); openPage(); } });
 
     // ---- плашка на главной: под промокодом и над шкалой игр ----
-    const promoBtn = document.getElementById('promoBigBtn');
     const banner = document.createElement('div');
     banner.className = 'lp-banner';
     banner.id = 'lpBanner';
@@ -10648,12 +10416,7 @@ loadAllData = function() {
         <span class="lpb-lv"><b class="lv-n">1</b></span></div>
         <div class="lp-bar"><i style="width:0%"></i></div>
         <div class="lpb-x"><span class="lpb-cd"></span><span class="lpb-xp"></span></div>`;
-    const home = document.getElementById('casesTab');
-    const feature = document.createElement('div');
-    feature.className = 'mobile-home-feature';
-    feature.append(banner);
-    if (promoBtn) feature.append(promoBtn);
-    home.querySelector('.mobile-theme-tabs').after(feature);
+    document.querySelector('.mobile-home-feature').append(banner);
     banner.addEventListener('click', () => openPage());
     banner.tabIndex = 0;
     banner.setAttribute('role', 'button');
@@ -10897,19 +10660,6 @@ loadAllData = function() {
 
 document.querySelectorAll('.hdr-login').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openAuthModal(); }));
 
-(function () {
-    // пока открыта панель профиля или любое окно, задний план не прокручивается
-    const ids = ['profilePanel', 'inventoryModal', 'withdrawModal', 'depositModal', 'authModal', 'notificationsModal', 'supportChatModal', 'promoModal', 'temporarilyUnavailableModal', 'wdDetails', 'sellModal', 'confirmModal', 'topupPage', 'styleModal'];
-    const els = ids.map(id => document.getElementById(id)).filter(Boolean);
-    let lockY = 0, locked = false;
-    const sync = () => {
-        const need = els.some(e => e.classList.contains('active'));
-        if (need && !locked) { lockY = window.scrollY; window.__lockY = lockY; window.__locked = true; document.body.style.top = (-lockY) + 'px'; document.body.classList.add('lock'); locked = true; }
-        else if (!need && locked) { window.__locked = false; document.body.classList.remove('lock'); document.body.style.top = ''; window.scrollTo(0, lockY); locked = false; }
-    };
-    els.forEach(e => new MutationObserver(sync).observe(e, { attributes: true, attributeFilter: ['class'] }));
-})();
-
 document.querySelector('.bottom-nav').addEventListener('click', e => {
     // кнопки навигации закрывают страницу кейса; если кейс открывается, анимация доиграет в фоне, а предметы попадут в инвентарь
     const it = e.target.closest('.nav-item');
@@ -10984,6 +10734,34 @@ document.querySelectorAll('.pg-page, .lp-page').forEach(p => new MutationObserve
     new MutationObserver(syncPgOn).observe(tp, { attributes: true, attributeFilter: ['class'] });
 })();
 
+
+(function () {
+    const overlays = document.querySelectorAll([
+        '.games-sheet', '.upg-page', '.craft-page', '.lp-page', '.pg-page', '#casePage',
+        '#profilePanel', '#inventoryModal', '#withdrawModal', '#depositModal', '#authModal',
+        '#notificationsModal', '#supportChatModal', '#promoModal', '#temporarilyUnavailableModal',
+        '#wdDetails', '#sellModal', '#confirmModal', '#styleModal'
+    ].join(','));
+    function syncScrollLock() {
+        const lock = Array.from(overlays).some(el => el.matches('.active, .open, .closing'));
+        if (lock === (lockedScrollY !== null)) return;
+        if (lock) {
+            lockedScrollY = Math.max(0, window.scrollY);
+            document.body.style.top = -lockedScrollY + 'px';
+            document.body.classList.add('lock');
+        } else {
+            const restoreY = lockedScrollY;
+            lockedScrollY = null;
+            document.body.classList.remove('lock');
+            document.body.style.top = '';
+            window.scrollTo(0, restoreY);
+        }
+        handleHeaderScroll();
+    }
+    const observer = new MutationObserver(syncScrollLock);
+    overlays.forEach(el => observer.observe(el, { attributes: true, attributeFilter: ['class'] }));
+    syncScrollLock();
+})();
 
 (function () {
     // одна полоса под вкладками навигации плавно переезжает на нажатую вкладку
