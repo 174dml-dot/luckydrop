@@ -3435,8 +3435,10 @@ html { overflow-anchor: none; }
 .coupon-dialog {
     box-sizing: border-box;
     width: min(396px, calc(100% - 24px));
-    margin: auto auto max(12px,env(safe-area-inset-bottom));
-    bottom: var(--coupon-inset, 0px);
+    position: fixed;
+    inset: var(--coupon-y,50%) auto auto var(--coupon-x,50%);
+    margin: 0;
+    transform: translate(-50%, -50%);
     max-height: calc(var(--coupon-height, 100dvh) - 24px);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -3448,8 +3450,6 @@ html { overflow-anchor: none; }
     box-shadow: 0 16px 54px #090814a6;
 }
 .coupon-dialog::backdrop { background: #070a18b8; }
-.coupon-dialog[open] { animation: couponIn .22s ease-out; }
-@keyframes couponIn { from { opacity: 0; transform: translateY(14px); } }
 .coupon-dialog header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
 .coupon-dialog h2 { font-size: 21px; }
 #closePromo { margin-left: auto; width: 40px; height: 40px; border: 0; border-radius: 12px; font-size: 23px; color: #ddd1f2; background: #ffffff0d; }
@@ -3459,7 +3459,6 @@ html { overflow-anchor: none; }
 #submitPromo { width: 100%; min-height: 46px; margin-top: 14px; border: 0; border-radius: 12px; background: #d7bdff; color: #251937; font: inherit; font-weight: 750; cursor: pointer; }
 #promoFeedback:not(:empty) { margin-top: 12px; color: #ffc0ce; font-size: 14px; line-height: 1.45; }
 #promoFeedback.success { color: #99ebd6; }
-@media (min-width:600px), (orientation:landscape) { .coupon-dialog { margin: auto; } }
 @media (hover:hover) and (pointer:fine) {
     :where(button, [role=button], .nav-item, .game-app-card, .profile-tab, .pf-tile, .profile-menu-item):not(:disabled):hover {
         filter: brightness(1.16);
@@ -3494,11 +3493,6 @@ html { overflow-anchor: none; }
 :is(#depositBtn,#promoBigBtn,#submitPromo).finger-down::after { opacity:1; }
 @media (prefers-reduced-motion:no-preference) {
     :is(.theme-picker summary,.user-avatar,.balance-widget) { transition:scale .26s ease-out, filter .22s ease-out; }
-    @supports (transition-behavior:allow-discrete) {
-        .coupon-dialog { opacity:0; translate:0 12px; transition:opacity .2s,translate .24s ease-out,display .24s allow-discrete,overlay .24s allow-discrete; }
-        .coupon-dialog[open] { opacity:1; translate:0 0; animation:none; }
-        @starting-style { .coupon-dialog[open] { opacity:0; translate:0 12px; } }
-    }
     :is(#depositBtn,#promoBigBtn,#submitPromo) { transition:scale .28s cubic-bezier(.18,.75,.27,1),filter .24s,transform .22s; }
     :is(#depositBtn,#promoBigBtn,#submitPromo).finger-down { scale:1.035; transform:none; }
     #profilePanel { right:0; transform:translateX(104%); visibility:hidden; transition:transform .36s cubic-bezier(.22,.72,.2,1),visibility 0s .36s; }
@@ -3522,6 +3516,46 @@ html { overflow-anchor: none; }
 #sellModal { max-height:calc(100dvh - 24px); overflow-y:auto; }
 @media (max-height:510px) { .sm-card,.sm-card .cr-card { width:92px;height:92px; } .sm-card.stacked { height:106px; } }
 @media (prefers-reduced-motion:reduce) { .pg-page,.pg-page.active,#profilePanel,.cr3d-wrap::before,.cr3d-wrap::after { transition:none!important; } }
+.pg-page.pg-leaving { display:block!important; visibility:visible!important; transform:none!important; transition:none!important; pointer-events:none; z-index:298; }
+.support-chat-modal.pg-leaving { display:flex!important; }
+.lp-page { transform:translateY(28px); transition:opacity .42s ease,transform .48s cubic-bezier(.16,.72,.23,1),visibility 0s .48s; }
+.lp-page.open { transition-delay:0s; }
+.coupon-dialog.dismissing { pointer-events:none; }
+.coupon-dialog::backdrop { animation:couponShade .25s ease both; }
+.coupon-dialog.dismissing::backdrop { animation:couponShadeOut .2s ease both; }
+@keyframes couponShade { from {opacity:0} to {opacity:1} }
+@keyframes couponShadeOut { to {opacity:0} }
+#promoFeedback.success { padding:12px; border:1px solid #83e9c735; border-radius:12px; background:#79ebc30c; }
+#promoFeedback strong { display:block; margin:0 0 3px; font-size:17px; }
+.coupon-reward { height:85px; margin:8px 0; background:radial-gradient(ellipse at 50% 83%,#77dcec34,transparent 62%); }
+.coupon-reward .cimg img { object-fit:contain; }
+.theme-options { overflow:hidden; box-sizing:border-box; }
+.theme-chevron { transition:transform .22s ease; }
+.game-underlay:not(.open):not(.active) { display:block!important; visibility:visible!important; opacity:1!important; transform:none!important; pointer-events:none; transition:none!important; z-index:88!important; }
+.open-btn:not(:disabled),#smSell,.pf-topup { background:#a5eee6!important; color:#10282c!important; border:1px solid #c1f9ef; box-shadow:0 3px 0 #275152; text-shadow:none; }
+.open-btn:not(:disabled)::after { content:none; }
+#notificationsModal .pg-bar { gap:9px; align-items:center; }
+#notificationsModal h3 { font-size:18px; color:#f1f2ff; margin:0; }
+#notificationsModal h3 i { display:none; }
+#notificationsModal .header-buttons { margin-left:auto; }
+#clearNotificationsBtn { padding:8px; background:transparent; border:none; color:#b4bddb; font-size:12px; }
+#clearNotificationsBtn[hidden],#closeNotifications { display:none; }
+#notificationsList { padding:0; margin:10px auto; width:100%; max-width:620px; background:none; max-height:none; overflow:visible; }
+.notice-row { display:flex; align-items:start; gap:12px; padding:14px 8px; border-bottom:1px solid #9eb4e222; }
+.notice-mark { flex:none; display:grid; place-items:center; width:30px;height:30px;border-radius:10px; background:#9388d51d;color:#d0bbff; font-size:17px; }
+.notice-row.positive .notice-mark { background:#55dbc81b;color:#9de9da; }
+.notice-row p { margin:0 0 4px; color:#e4e9fa; font-size:14px; line-height:1.45; overflow-wrap:anywhere; }
+.notice-row small,.notice-empty { color:#9da8c6; }
+.notice-empty { margin:24px 0; padding:28px 12px; text-align:center; border-radius:16px; background:#191d35; }
+@media(orientation:landscape) and (max-height:600px) {
+    .content { margin-inline:auto; padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right)); }
+    .pg-page,.upg-page,.craft-page,.lpg-body { padding-left:max(16px,env(safe-area-inset-left),calc((100vw - 720px)/2))!important; padding-right:max(16px,env(safe-area-inset-right),calc((100vw - 720px)/2))!important; }
+    .bottom-nav { left:max(12px,env(safe-area-inset-left))!important;right:max(12px,env(safe-area-inset-right))!important; }
+    .header,.header-hidden,.case-page-header { padding-left:max(16px,env(safe-area-inset-left)); padding-right:max(16px,env(safe-area-inset-right)); }
+    #casePageScroll { padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right)); }
+}
+@media(prefers-reduced-motion:reduce) { .lp-page,.theme-chevron { transition:none; } .coupon-dialog::backdrop { animation:none; } }
+
 </style>
 </head>
 <body>
@@ -3661,12 +3695,12 @@ html { overflow-anchor: none; }
                 <div class="cases-grid" id="phenomenaCasesGrid"></div>
             </div>
             <section class="catalog-stats" aria-labelledby="statsHeading">
-                <h2 id="statsHeading">Статистика</h2><p id="statsSource">По данным этого браузера</p>
+                <h2 id="statsHeading">Статистика сайта</h2><p id="statsSource">Ожидаем данные</p>
                 <dl>
-                    <div class="stats-total"><dt>Выведено</dt><dd id="statPaid">0 Ł</dd></div>
-                    <div><dt>Пользователи</dt><dd id="statUsers">0</dd></div>
-                    <div class="stats-complete"><dt>Завершённые выводы</dt><dd id="statDone">0</dd></div>
-                    <div><dt>Заявки в ожидании</dt><dd id="statPending">0</dd></div>
+                    <div class="stats-total"><dt>Выведено</dt><dd id="statPaid">—</dd></div>
+                    <div><dt>Пользователи</dt><dd id="statUsers">—</dd></div>
+                    <div class="stats-complete"><dt>Завершённые выводы</dt><dd id="statDone">—</dd></div>
+                    <div><dt>Заявки в ожидании</dt><dd id="statPending">—</dd></div>
                 </dl>
             </section>
         </div>
@@ -3725,7 +3759,7 @@ html { overflow-anchor: none; }
             <label for="promoCode">Код для активации</label>
             <input id="promoCode" autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus>
             <button type="submit" id="submitPromo">Активировать код</button>
-            <p id="promoFeedback" role="status"></p>
+            <div id="promoFeedback" role="status" aria-live="polite"></div>
         </form>
     </dialog>
 
@@ -3736,7 +3770,7 @@ html { overflow-anchor: none; }
             <h3><i class="fas fa-bell"></i> Уведомления</h3>
             <div class="header-buttons">
                 <button class="clear-notifications-btn" id="clearNotificationsBtn"><i class="fas fa-trash"></i> Очистить</button>
-                <span class="close-notifications" id="closeNotifications">&times;</span>
+                <span class="close-notifications" id="closeNotifications" hidden>&times;</span>
             </div>
         </div>
         <div class="notifications-modal-content" id="notificationsList"></div>
@@ -4166,8 +4200,26 @@ const RARITY_COLORS = {
         let notifications = (() => { try { return JSON.parse(localStorage.getItem('notifications')) || []; } catch (e) { return []; } })();
         const escHtml = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const navigationCover = document.getElementById('navigationCover');
+function motionTime(ms) { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms; }
+let previousGame = null;
+document.addEventListener('click', e => {
+    if (!e.target.closest('.games-sheet [data-game]')) return;
+    const outgoing = document.querySelector('.upg-page.open,.craft-page.active');
+    if (!outgoing) return;
+    previousGame = outgoing;
+    outgoing.classList.add('game-underlay');
+    setTimeout(() => {
+        outgoing.classList.remove('game-underlay');
+        if (previousGame === outgoing) previousGame = null;
+    }, 520);
+},true);
 const preparedSections = new WeakSet();
 function enterSection(section, open) {
+    if (previousGame && section.matches('.upg-page,.craft-page')) {
+        open();
+        if (section.matches('.open,.active')) preparedSections.add(section);
+        return;
+    }
     if (preparedSections.has(section)) return open();
     if (!navigationCover.hidden) return;
     navigationCover.hidden = false;
@@ -4531,14 +4583,23 @@ items: rainbowItems
                 counterSnapshot = Object.fromEntries(keys.map(key => [key, data[key]]));
                 updateCatalogStats();
             },
-            useLocal() { counterSnapshot = null; updateCatalogStats(); }
+            async refresh() {
+                if (!/^https?:$/.test(location.protocol)) return;
+                try {
+                    const response = await fetch('/api/stats', {headers:{Accept:'application/json'},cache:'no-store'});
+                    if (!response.ok) return;
+                    this.setSnapshot(await response.json());
+                } catch { /* Keep the last verified site snapshot. */ }
+            }
         };
+        window.luckyDropStats.refresh();
+        window.addEventListener('pageshow', e => { if (e.persisted) window.luckyDropStats.refresh(); });
+        setInterval(() => { if (!document.hidden) window.luckyDropStats.refresh(); }, 60000);
         function loadAllData() {
     try {
         users = JSON.parse(localStorage.getItem('users')) || [];
         bannedUsers = JSON.parse(localStorage.getItem('bannedUsers')) || [];
         withdrawRequests = JSON.parse(localStorage.getItem('withdrawRequests')) || [];
-        updateCatalogStats();
         supportMessages = JSON.parse(localStorage.getItem('supportMessages')) || [];
         
         let savedPromoCodes = JSON.parse(localStorage.getItem('promoCodes')) || {};
@@ -4585,21 +4646,17 @@ items: rainbowItems
 
         // ========== СОХРАНЕНИЕ ДАННЫХ В LOCALSTORAGE ==========
         function updateCatalogStats() {
-            const completed = withdrawRequests.filter(r => r.status === 'completed');
-            const totals = counterSnapshot || {
-                paid: completed.reduce((sum, r) => sum + (Number(r.amount) || 0), 0),
-                users: users.length, completed: completed.length,
-                pending: withdrawRequests.filter(r => r.status === 'pending').length
-            };
+            const totals = counterSnapshot;
+            document.getElementById('statsSource').textContent = totals ? 'По всем пользователям' : 'Статистика временно недоступна';
+            if (!totals) return;
             for (const [id, key] of Object.entries({statPaid:'paid', statUsers:'users', statDone:'completed', statPending:'pending'})) {
                 document.getElementById(id).textContent = totals[key].toLocaleString('ru-RU', {maximumFractionDigits:2}) + (key === 'paid' ? ' Ł' : '');
             }
-            document.getElementById('statsSource').textContent = counterSnapshot ? 'По данным счётчика сайта' : 'По данным этого браузера';
             const requests = totals.completed + totals.pending;
             document.querySelector('.catalog-stats').style.setProperty('--completed-share', (requests ? totals.completed/requests*100 : 0) + '%');
         }
+        updateCatalogStats();
         function saveAllData() {
-    updateCatalogStats();
     localStorage.setItem('users', JSON.stringify(users));
     localStorage.setItem('bannedUsers', JSON.stringify(bannedUsers));
     localStorage.setItem('withdrawRequests', JSON.stringify(withdrawRequests));
@@ -4652,16 +4709,28 @@ items: rainbowItems
 
         function updateNotificationsList() {
             if (!notificationsList) return;
-            if (notifications.length === 0) {
-                notificationsList.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Нет уведомлений</p>';
-                return;
+            const rows = document.createDocumentFragment();
+            const seen = new Set();
+            for (const notice of [...notifications].reverse()) {
+                const msg = String(notice.text || '').replace(/^[✅❌⚠️💰🎉👋]+\s*/u,'').trim();
+                if (!msg || /^(Сначала войди|Минимальная ставка|Выбери |Введи |Укажи |Проверь |Максимум |Нужно выбрать)/i.test(msg) || seen.has(msg)) continue;
+                seen.add(msg);
+                const row = document.createElement('article');
+                row.className = 'notice-row ' + (notice.type === 'good' ? 'positive' : 'neutral');
+                const mark = document.createElement('span');
+                mark.className = 'notice-mark'; mark.textContent = notice.type === 'good' ? '✓' : '•'; mark.setAttribute('aria-hidden','true');
+                const copy = document.createElement('div'), text = document.createElement('p'), time = document.createElement('small');
+                text.textContent = msg;
+                time.textContent = String(notice.time || '').replace(/(\d{1,2}:\d{2}):\d{2}/,'$1');
+                copy.append(text,time); row.append(mark,copy); rows.append(row);
             }
-            notificationsList.innerHTML = notifications.slice().reverse().map(n => `
-                <div class="notification-item ${n.type === 'good' ? 'good' : 'bad'}">
-                    <div class="time">${n.time}</div>
-                    <div class="nt-line">${n.text}</div>
-                </div>
-            `).join('');
+            document.getElementById('clearNotificationsBtn').hidden = !notifications.length;
+            if (!seen.size) {
+                const empty = document.createElement('p');
+                empty.className = 'notice-empty'; empty.textContent = 'Новых событий пока нет';
+                rows.append(empty);
+            }
+            notificationsList.replaceChildren(rows);
         }
 
         function clearAllNotifications() {
@@ -4746,6 +4815,9 @@ items: rainbowItems
             document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
             document.querySelector(`.nav-item[data-tab="${tabId}"]`).classList.add('active');
             const panel = document.getElementById(tabId + 'Tab');
+            if (tabId === 'cases' || tabId === 'free') {
+                panel.querySelector('.section-title').after(document.querySelector('.mobile-home-feature'));
+            }
             panel.classList.add('active');
             if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 panel.animate([{opacity:.35, translate:direction * 22 + 'px 0'}, {opacity:1, translate:'0 0'}],
@@ -5819,29 +5891,57 @@ youGetPrice.textContent = '0 Ł';
 
         // ========== ФУНКЦИИ ДЛЯ ПРОМОКОДА ==========
 
+let couponMotion;
 function fitPromoViewport() {
-    const viewport = window.visualViewport;
-    if (!promoModal.open || !viewport) return;
-    promoModal.style.setProperty('--coupon-height', viewport.height + 'px');
-    promoModal.style.setProperty('--coupon-inset', Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + 'px');
+    const vp = window.visualViewport;
+    if (!vp) return;
+    promoModal.style.setProperty('--coupon-height', vp.height+'px');
+    promoModal.style.setProperty('--coupon-y', (vp.offsetTop + vp.height/2)+'px');
+    promoModal.style.setProperty('--coupon-x', (vp.offsetLeft + vp.width/2)+'px');
+}
+function animateCoupon(opening) {
+    const from = opening ? {opacity:0,translate:'0 13px',scale:.97} : {opacity:getComputedStyle(promoModal).opacity,translate:'0 0',scale:1};
+    couponMotion?.cancel();
+    couponMotion = promoModal.animate([from, opening ? {opacity:1,translate:'0 0',scale:1} : {opacity:0,translate:'0 9px',scale:.98}],
+        {duration:motionTime(opening ? 290 : 200), easing:'cubic-bezier(.2,.65,.3,1)'});
+    couponMotion.onfinish = () => {
+        couponMotion = null;
+        if (!opening) { promoModal.close(); promoModal.classList.remove('dismissing'); }
+    };
 }
 function openPromoModal() {
     if (!checkAuth() || promoModal.open) return;
     promoCode.value = '';
     showPromoResult('');
+    fitPromoViewport();
     promoModal.showModal();
     promoModal.classList.add('active');
-    fitPromoViewport();
+    animateCoupon(true);
     window.visualViewport?.addEventListener('resize', fitPromoViewport);
     window.visualViewport?.addEventListener('scroll', fitPromoViewport);
 }
 function closePromoModal() {
-    if (promoModal.open) promoModal.close();
+    if (!promoModal.open || promoModal.classList.contains('dismissing')) return;
+    promoModal.classList.add('dismissing');
+    animateCoupon(false);
 }
-function showPromoResult(message, success = false) {
+promoModal.addEventListener('cancel', e => { e.preventDefault(); closePromoModal(); });
+function showPromoResult(message, success = false, reward = null) {
     const result = document.getElementById('promoFeedback');
-    result.textContent = message;
-    result.classList.toggle('success', success);
+    result.replaceChildren();
+    result.classList.toggle('success',success);
+    if (success) {
+        const title = document.createElement('strong');
+        title.textContent = 'Поздравляем!';
+        result.append(title);
+        if (reward) {
+            const art = document.createElement('div');
+            art.className = 'coupon-reward';
+            art.innerHTML = caseThumbnail(reward);
+            result.append(art);
+        }
+    }
+    result.append(document.createTextNode(message));
 }
 closePromo.addEventListener('click', closePromoModal);
 promoModal.addEventListener('close', () => {
@@ -5858,6 +5958,7 @@ promoModal.addEventListener('click', event => {
 });
 promoModal.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
+    if (promoModal.classList.contains('dismissing')) return;
     loadAllData();
     if (!currentUser) return showPromoResult('Войди в аккаунт для активации.');
     const code = promoCode.value.trim().toUpperCase();
@@ -5872,12 +5973,13 @@ promoModal.querySelector('form').addEventListener('submit', event => {
     if (redeemed.includes(code)) return showPromoResult('Этот код уже активирован в твоём аккаунте.');
     if (deviceUses >= 5 || (promo.maxUses != null && uses >= promo.maxUses))
         return showPromoResult('Лимит активаций исчерпан.');
-    let message;
+    let message, reward;
     if (promo.type === 'case_discount') {
         const discount = activeDiscounts[username];
         if (discount && !discount.used) return showPromoResult('Сначала используй текущую скидку на кейс.');
         const item = cases.find(c => c.id === promo.caseId);
         if (!item) return showPromoResult('Кейс для этого кода недоступен.');
+        reward = item;
         activeDiscounts[username] = { caseId: item.id, used: false, activatedAt: Date.now() };
         message = 'Доступно бесплатное открытие кейса «' + item.name + '».';
         renderCases();
@@ -5892,7 +5994,7 @@ promoModal.querySelector('form').addEventListener('submit', event => {
     localStorage.setItem(deviceKey, deviceUses + 1);
     saveAllData();
     promoCode.value = '';
-    showPromoResult(message, true);
+    showPromoResult(message, true, reward);
 });
 
         if (notificationsBtn) {
@@ -6536,7 +6638,6 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 
 
 (function () {
-    const feature = document.querySelector('.mobile-home-feature');
     const themes = [
         { id: 'so2', name: 'Standoff 2', art: '<circle cx="16" cy="16" r="9"/><path d="M16 3v8m0 10v8M3 16h8m10 0h8"/>' },
         { id: 'cs', name: 'Counter-Strike 2', art: '<path d="M5 21 18 8l5 2 4 4-12 12H6z"/><path d="m10 20 9-9m-4 12 6-6"/>' },
@@ -6550,14 +6651,25 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     picker.innerHTML = `<summary><span class="theme-icon">${icon(active)}</span><span><small>Тематика кейсов</small><b>${active.name}</b></span><i class="theme-chevron" aria-hidden="true"></i></summary>
         <div class="theme-options">${themes.map(theme => `<button type="button" ${theme === active ? 'aria-current="true"' : 'disabled'}>${icon(theme)}<span>${theme.name}<small>${theme === active ? 'Выбрано' : 'Недоступно'}</small></span></button>`).join('')}</div>`;
     const summary = picker.querySelector('summary');
-    picker.querySelector('[aria-current]').addEventListener('click', () => { picker.open = false; summary.focus(); });
-    picker.addEventListener('keydown', event => {
-        if (event.key === 'Escape') { picker.open = false; summary.focus(); }
-    });
-    document.addEventListener('click', event => {
-        if (picker.open && !picker.contains(event.target)) picker.open = false;
-    });
-    feature.after(picker);
+    const options = picker.querySelector('.theme-options');
+    let motion = null, expanded = false;
+    function disclose(next) {
+        if (next === expanded) return;
+        const from = picker.open ? options.getBoundingClientRect().height : 0;
+        motion?.cancel();
+        expanded = next;
+        picker.open = true;
+        summary.setAttribute('aria-expanded', String(next));
+        options.inert = !next;
+        motion = options.animate([{height:from+'px',opacity:next ? .25 : 1},{height:(next ? options.scrollHeight : 0)+'px',opacity:next ? 1 : 0}],
+            {duration:motionTime(220),easing:'ease-in-out'});
+        motion.onfinish = () => { picker.open = expanded; motion = null; };
+    }
+    summary.addEventListener('click', e => {e.preventDefault(); disclose(!expanded);});
+    picker.querySelector('[aria-current]').addEventListener('click', () => {disclose(false); summary.focus();});
+    picker.addEventListener('keydown', e => {if(e.key === 'Escape'){disclose(false); summary.focus();}});
+    document.addEventListener('click', e => {if(expanded && !picker.contains(e.target)) disclose(false);});
+    document.querySelector('#casesTab .category-section').before(picker);
 })();
 
 
@@ -10068,7 +10180,7 @@ document.addEventListener('click', e => {
 window.syncPgOn = () => {
     // pg-on: мини-игры (компактная шапка сразу на месте); pg2-on: пас и страницы профиля (компактная шапка плавно выезжает)
     const games = !!document.querySelector('.upg-page.open, .craft-page.active');
-    const pages = !!document.querySelector('.pg-page.active, .lp-page.open:not(.closing)');
+    const pages = !!document.querySelector('.pg-page.active, .pg-page.pg-leaving, .lp-page.open:not(.closing)');
     document.body.classList.toggle('pg-on', games);
     document.body.classList.toggle('pg2-on', pages && !games);
     handleHeaderScroll();
@@ -10118,7 +10230,7 @@ document.querySelectorAll('.pg-page, .lp-page').forEach(p => new MutationObserve
         '#wdDetails', '#sellModal', '#confirmModal', '#styleModal'
     ].join(','));
     function syncScrollLock() {
-        const lock = Array.from(overlays).some(el => el.matches('.active, .open, .closing'));
+        const lock = Array.from(overlays).some(el => el.matches('.active, .open, .closing, .pg-leaving'));
         if (lock === (lockedScrollY !== null)) return;
         if (lock) {
             lockedScrollY = Math.max(0, window.scrollY);
@@ -10189,5 +10301,54 @@ document.querySelector('.bottom-nav').addEventListener('click', e => {
 })();
 
     </script>
+<script>
+(() => {
+    // Keep the outgoing page painted until the exit finishes, including closes
+    // initiated by another control (withdraw cancel, system back, or navigation).
+    for (const page of document.querySelectorAll('.pg-page')) {
+        let wasOpen = page.classList.contains('active'), exit;
+        new MutationObserver(() => {
+            const open = page.classList.contains('active');
+            if (open === wasOpen) return;
+            wasOpen = open;
+            exit?.cancel();
+            page.classList.toggle('pg-leaving', !open);
+            if (open) return;
+            exit = page.animate([{opacity:1,translate:'0 0'}, {opacity:0,translate:'30px 0'}],
+                {duration:motionTime(300),easing:'cubic-bezier(.4,0,.68,.5)',fill:'both'});
+            exit.onfinish = () => {
+                page.classList.remove('pg-leaving');
+                exit.cancel();
+                exit = null;
+            };
+        }).observe(page,{attributes:true,attributeFilter:['class']});
+    }
+    let gesture;
+    document.addEventListener('touchstart', e => {
+        gesture = null;
+        const t = e.touches[0], page = e.target.closest('.pg-page.active,.lp-page.open,#casePage.active,.upg-page.open,.craft-page.active');
+        if (!page || e.touches.length !== 1 || t.clientX > Math.min(innerWidth*.22,84) ||
+            e.target.closest('button,input,textarea,select,a,[role=button],[contenteditable=true]')) return;
+        for(let el=e.target;el && el!==page;el=el.parentElement) {
+            if (el.scrollWidth > el.clientWidth+2 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return;
+        }
+        gesture = {page,x:t.clientX,y:t.clientY};
+    },{passive:true});
+    document.addEventListener('touchmove',e=>{
+        if (gesture && (e.touches.length !== 1 || Math.abs(e.touches[0].clientY-gesture.y)>36)) gesture=null;
+    },{passive:true});
+    document.addEventListener('touchcancel',()=>{gesture=null;},{passive:true});
+    document.addEventListener('touchend',e=>{
+        const start=gesture; gesture=null;
+        if (!start) return;
+        const t=e.changedTouches[0], dx=t.clientX-start.x;
+        if(dx<75 || dx<2*Math.abs(t.clientY-start.y) || !start.page.matches('.open,.active')) return;
+        const back=start.page.querySelector('.pg-back,.lpg-back,#backToMain');
+        if(back) { if(!back.disabled) back.click(); }
+        else document.querySelector('.bottom-nav .nav-item.active')?.click();
+    },{passive:true});
+})();
+
+</script>
 </body>
 </html>
