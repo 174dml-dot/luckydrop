@@ -3532,8 +3532,6 @@ html { overflow-anchor: none; }
 .theme-options { overflow:hidden; box-sizing:border-box; }
 .theme-chevron { transition:transform .22s ease; }
 .game-underlay:not(.open):not(.active) { display:block!important; visibility:visible!important; opacity:1!important; transform:none!important; pointer-events:none; transition:none!important; z-index:88!important; }
-.open-btn:not(:disabled),#smSell,.pf-topup { background:#a5eee6!important; color:#10282c!important; border:1px solid #c1f9ef; box-shadow:0 3px 0 #275152; text-shadow:none; }
-.open-btn:not(:disabled)::after { content:none; }
 #notificationsModal .pg-bar { gap:9px; align-items:center; }
 #notificationsModal h3 { font-size:18px; color:#f1f2ff; margin:0; }
 #notificationsModal h3 i { display:none; }
@@ -3557,8 +3555,18 @@ html { overflow-anchor: none; }
 @media(prefers-reduced-motion:reduce) { .lp-page,.theme-chevron { transition:none; } .coupon-dialog::backdrop { animation:none; } }
 
 </style>
+<style>
+#portraitPrompt { position:fixed; inset:0; width:100%; max-width:none; height:100%; max-height:none; margin:0; padding:18px; border:0; background:radial-gradient(ellipse at 50% 100%,#222645,#101326 75%); color:#eff1ff; }
+#portraitPrompt[open] { display:grid; place-content:center; justify-items:center; gap:14px; }
+#portraitPrompt svg { width:46px; height:46px; color:#8de7ed; }
+#portraitPrompt p { font-size:18px; font-weight:700; }
+</style>
 </head>
 <body>
+<dialog id="portraitPrompt" aria-labelledby="portraitHint">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="16" y="5" width="20" height="36" rx="4"/><path d="M23 36h6M5 26a17 17 0 0 1 6-17m-7 2 7-2-1 7"/></svg>
+    <p id="portraitHint">Поверните телефон вертикально</p>
+</dialog>
    
     <!-- ========== МОДАЛЬНОЕ ОКНО ТЕХРАБОТ ========== -->
     <div class="maintenance-overlay" id="maintenanceOverlay">
@@ -3766,7 +3774,7 @@ html { overflow-anchor: none; }
     <!-- ========== МОДАЛЬНОЕ ОКНО УВЕДОМЛЕНИЙ ========== -->
     <div class="notifications-modal pg-page" id="notificationsModal">
         <div class="notifications-modal-header pg-bar">
-            <button class="pg-back" data-for="closeNotifications" type="button"></button>
+            <button class="pg-back" aria-label="Назад" data-for="closeNotifications" type="button"></button>
             <h3><i class="fas fa-bell"></i> Уведомления</h3>
             <div class="header-buttons">
                 <button class="clear-notifications-btn" id="clearNotificationsBtn"><i class="fas fa-trash"></i> Очистить</button>
@@ -3779,7 +3787,7 @@ html { overflow-anchor: none; }
     <!-- ========== ЧАТ ПОДДЕРЖКИ ========== -->
     <div class="support-chat-modal pg-page" id="supportChatModal">
         <div class="md-head pg-bar sp-bar">
-            <button class="pg-back" data-for="closeSupportChat" type="button"></button>
+            <button class="pg-back" aria-label="Назад" data-for="closeSupportChat" type="button"></button>
             <div class="sp-av"><i class="fas fa-headset"></i><b class="sp-on"></b></div>
             <div class="md-t"><b>Служба поддержки</b><span>Ответим на твой вопрос как можно скорее</span></div>
             <span class="close-chat" id="closeSupportChat">&times;</span>
@@ -3899,7 +3907,7 @@ html { overflow-anchor: none; }
     <!-- ========== МОДАЛЬНОЕ ОКНО ИНВЕНТАРЯ ========== -->
     <div class="inventory-modal pg-page" id="inventoryModal">
         <div class="pg-bar">
-            <button class="pg-back" data-for="closeInventory" type="button"></button>
+            <button class="pg-back" aria-label="Назад" data-for="closeInventory" type="button"></button>
             <div class="pg-t"><b>Инвентарь</b><span id="invSum"></span></div>
             <span class="close-inventory" id="closeInventory" style="display:none">&times;</span>
         </div>
@@ -3944,7 +3952,7 @@ html { overflow-anchor: none; }
     <!-- ========== ОФОРМЛЕНИЕ: цвет ника и иконка профиля ========== -->
     <div class="pg-page style-page" id="styleModal">
         <div class="pg-bar">
-            <button class="pg-back" id="styleBack" type="button"></button>
+            <button class="pg-back" aria-label="Назад" id="styleBack" type="button"></button>
             <div class="pg-t"><b>Оформление</b><span>Цвет ника и иконка профиля</span></div>
         </div>
         <div id="styleBody"></div>
@@ -3953,7 +3961,7 @@ html { overflow-anchor: none; }
     <!-- ========== МОДАЛЬНОЕ ОКНО ВЫВОДА ========== -->
     <div class="withdraw-modal pg-page" id="withdrawModal">
         <div class="md-head pg-bar">
-            <button class="pg-back" data-for="closeWithdraw" type="button"></button>
+            <button class="pg-back" aria-label="Назад" data-for="closeWithdraw" type="button"></button>
             <div class="md-ic"><i class="fas fa-arrow-right"></i></div>
             <div class="md-t"><b>Вывод средств</b><span>Комиссия рынка 20% · активных выводов <em id="activeWithdrawCount">0</em>/5</span></div>
         </div>
@@ -4660,6 +4668,7 @@ items: rainbowItems
     localStorage.setItem('users', JSON.stringify(users));
     localStorage.setItem('bannedUsers', JSON.stringify(bannedUsers));
     localStorage.setItem('withdrawRequests', JSON.stringify(withdrawRequests));
+    window.dispatchEvent(new Event('luckydrop:save'));
     localStorage.setItem('supportMessages', JSON.stringify(supportMessages));
     localStorage.setItem('promoCodes', JSON.stringify(promoCodes));
     localStorage.setItem('promoCodeUsage', JSON.stringify(promoCodeUsage));
@@ -4724,7 +4733,7 @@ items: rainbowItems
                 time.textContent = String(notice.time || '').replace(/(\d{1,2}:\d{2}):\d{2}/,'$1');
                 copy.append(text,time); row.append(mark,copy); rows.append(row);
             }
-            document.getElementById('clearNotificationsBtn').hidden = !notifications.length;
+            document.getElementById('clearNotificationsBtn').hidden = !seen.size;
             if (!seen.size) {
                 const empty = document.createElement('p');
                 empty.className = 'notice-empty'; empty.textContent = 'Новых событий пока нет';
@@ -5818,7 +5827,7 @@ youGetPrice.textContent = '0 Ł';
         const wdPage = document.createElement('div');
         wdPage.className = 'pg-page wd-detail';
         wdPage.id = 'wdDetails';
-        wdPage.innerHTML = '<div class="pg-bar"><button class="pg-back" type="button"></button><div class="pg-t"><b>Подробности вывода</b><span id="wdStatus"></span></div></div><div id="wdBody"></div>';
+        wdPage.innerHTML = '<div class="pg-bar"><button class="pg-back" aria-label="Назад" type="button"></button><div class="pg-t"><b>Подробности вывода</b><span id="wdStatus"></span></div></div><div id="wdBody"></div>';
         document.body.appendChild(wdPage);
         wdPage.querySelector('.pg-back').addEventListener('click', () => wdPage.classList.remove('active'));
         window.openWithdrawDetails = function(id) {
@@ -5882,6 +5891,12 @@ youGetPrice.textContent = '0 Ł';
         window.deleteCompletedWithdraw = async function(id) {
             const index = withdrawRequests.findIndex(req => req.id == id && req.userId === currentUser.username && req.status === 'completed');
             if (index !== -1) {
+                if (currentUser.username !== 'про') {
+                    const archive = JSON.parse(localStorage.getItem('luckyDropArchivedWithdrawals') || '{"count":0,"cents":0}');
+                    archive.count += 1;
+                    archive.cents += Math.round(Number(withdrawRequests[index].amount) * 100);
+                    localStorage.setItem('luckyDropArchivedWithdrawals', JSON.stringify(archive));
+                }
                 withdrawRequests.splice(index, 1);
                 await saveAllData();
                 updateWithdrawHistory();
@@ -10200,7 +10215,7 @@ document.querySelectorAll('.pg-page, .lp-page').forEach(p => new MutationObserve
     const tp = document.createElement('div');
     tp.className = 'pg-page topup-page';
     tp.id = 'topupPage';
-    tp.innerHTML = `<div class="pg-bar"><button class="pg-back" type="button"></button><div class="pg-t"><b>Пополнить</b><span>Баланс: <em id="tpBal"></em></span></div></div>
+    tp.innerHTML = `<div class="pg-bar"><button class="pg-back" aria-label="Назад" type="button"></button><div class="pg-t"><b>Пополнить</b><span>Баланс: <em id="tpBal"></em></span></div></div>
         <div class="tp-card"><div class="tp-ic"><i class="fas fa-tools"></i></div><b>Функция временно недоступна</b><p>Мы проводим технические работы. Пополнение баланса скоро снова станет доступно. Приносим извинения.</p></div>
         <div class="tp-form"><label class="withdraw-label">Сумма пополнения</label><div class="md-in"><input class="withdraw-input" disabled placeholder="Например: 100"></div>
             <div class="tp-quick"><span>50</span><span>100</span><span>250</span><span>500</span></div><button class="small-btn md-primary" disabled>Пополнить</button></div>`;
@@ -10350,5 +10365,30 @@ document.querySelector('.bottom-nav').addEventListener('click', e => {
 })();
 
 </script>
+<script>
+(() => {
+    const prompt = document.getElementById('portraitPrompt');
+    const landscape = matchMedia('(orientation:landscape)');
+    function syncOrientation() {
+        const physicalLandscape = screen.width > screen.height || screen.orientation?.type.startsWith('landscape') || Math.abs(window.orientation) === 90;
+        const block = landscape.matches && physicalLandscape;
+        if (block && !prompt.open) prompt.showModal();
+        if (!block && prompt.open) prompt.close();
+    }
+    function requestPortrait() {
+        if (document.fullscreenElement || matchMedia('(display-mode:standalone)').matches) {
+            screen.orientation?.lock?.('portrait').catch(() => {});
+        }
+    }
+    prompt.addEventListener('cancel',e => e.preventDefault());
+    landscape.addEventListener('change',syncOrientation);
+    window.addEventListener('resize',syncOrientation);
+    screen.orientation?.addEventListener('change',syncOrientation);
+    document.addEventListener('fullscreenchange',requestPortrait);
+    requestPortrait();
+    syncOrientation();
+})();
+</script>
+<script src="./site-counter.js" defer></script>
 </body>
 </html>
